@@ -11,6 +11,8 @@ create table if not exists public.waitlist (
 create index if not exists waitlist_created_at_idx on public.waitlist (created_at desc);
 
 alter table public.waitlist enable row level security;
+-- Signed-in users may try to read/delete; the policies below then allow admins only.
+grant select, delete on public.waitlist to authenticated;
 
 -- Only admins can read or remove entries. Visitors add themselves through join_waitlist() below.
 drop policy if exists "admins read waitlist" on public.waitlist;
@@ -54,3 +56,6 @@ $$;
 
 revoke all on function public.join_waitlist(text, text, text) from public;
 grant execute on function public.join_waitlist(text, text, text) to anon, authenticated;
+
+-- Make the new table and function visible to the website straight away.
+notify pgrst, 'reload schema';

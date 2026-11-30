@@ -24,9 +24,7 @@ export function WaitlistPanel() {
     const r = await listWaitlist<Entry>();
     setError(
       r.error
-        ? r.error.includes("waitlist")
-          ? "Run supabase/11-waitlist.sql in the Supabase SQL Editor first."
-          : r.error
+        ? `Run supabase/11-waitlist.sql in the Supabase SQL Editor (again if you already did). Database said: ${r.error}`
         : "",
     );
     setRows(r.data);
