@@ -252,3 +252,108 @@
     }
   }
 }
+
+/* ---------------------------------------------------------------
+   Scroll motion (see ScrollDecor.tsx): drifting leaves, a swaying
+   peacock feather and a gold reading-progress line, all tied to the
+   page's scroll position. Hidden where unsupported or when the
+   visitor prefers reduced motion.
+---------------------------------------------------------------- */
+.scroll-decor {
+  display: none;
+}
+@keyframes leaf-drift {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0deg);
+  }
+  12% {
+    opacity: 1;
+  }
+  50% {
+    transform: translate(var(--leaf-sway), calc(var(--leaf-drift) * 0.5)) rotate(calc(var(--leaf-spin) * 0.5));
+  }
+  100% {
+    opacity: 0.85;
+    transform: translate(0, var(--leaf-drift)) rotate(var(--leaf-spin));
+  }
+}
+@keyframes feather-sway {
+  0% {
+    transform: translateY(40%) rotate(-28deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  40% {
+    transform: translateY(0) rotate(-6deg);
+  }
+  70% {
+    transform: translateY(-8%) rotate(-18deg);
+  }
+  100% {
+    transform: translateY(-16%) rotate(-4deg);
+  }
+}
+@keyframes grow-x {
+  from {
+    scale: 0 1;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-decor {
+      display: block;
+    }
+    .scroll-leaf,
+    .scroll-feather,
+    .scroll-progress {
+      animation: leaf-drift linear both;
+      animation-timeline: scroll(root);
+    }
+    .scroll-feather {
+      animation-name: feather-sway;
+      transform-origin: 50% 100%;
+    }
+    .scroll-progress {
+      animation-name: grow-x;
+    }
+  }
+}
+/* Phones: two small, faint leaves tucked into the edges so text stays clear. */
+@media (max-width: 639px) {
+  .scroll-leaf:nth-child(3),
+  .scroll-leaf:nth-child(4) {
+    display: none;
+  }
+  .scroll-leaf {
+    scale: 0.6;
+    margin-inline: -0.9rem;
+    opacity: 0.55;
+  }
+}
+
+/* Animated underline for header links; stays visible on the current page. */
+.nav-underline {
+  position: relative;
+}
+.nav-underline::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: -0.45rem;
+  height: 1px;
+  background: var(--color-gold);
+  scale: 0 1;
+  transform-origin: right;
+  transition: scale 0.45s var(--ease-luxe);
+}
+.nav-underline:hover::after,
+.nav-underline[aria-current="page"]::after {
+  scale: 1 1;
+  transform-origin: left;
+}
