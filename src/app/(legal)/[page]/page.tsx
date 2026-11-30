@@ -5,6 +5,16 @@ import { PagePlaceholder } from "@/components/layout/PagePlaceholder";
 import { PageIntro } from "@/components/ui/PageIntro";
 import { FaqList } from "@/components/ui/FaqList";
 import { getLiveProducts } from "@/lib/live-products";
+import { getSettings } from "@/lib/live-settings";
+import { privacyPolicy, termsAndConditions, shippingPolicy, refundPolicy, policiesUpdated, type PolicySection } from "@/content/policies";
+import type { StoreSettings } from "@/lib/settings";
+
+const policyContent: Record<string, (s: StoreSettings) => PolicySection[]> = {
+  "privacy-policy": privacyPolicy,
+  terms: termsAndConditions,
+  "shipping-policy": shippingPolicy,
+  "refund-policy": refundPolicy,
+};
 
 /** Support and policy pages linked from the footer. Replace each with final content. */
 const pages: Record<string, { title: string; description: string }> = {
@@ -51,5 +61,35 @@ async function LegalDetails({ params }: Pick<PageProps<"/[page]">, "params">) {
       </>
     );
   }
-  return <PagePlaceholder eyebrow="Customer Care" title={p.title} description={`${p.description} This page is being finalised.`} />;
+  const content = policyContent[page];
+  if (!content) return <PagePlaceholder eyebrow="Customer Care" title={p.title} description={p.description} />;
+  const sections = content(await getSettings());
+  return (
+    <>
+      <PageIntro eyebrow="Customer Care" title={p.title} description={p.description} />
+      <section className="border-t border-forest/10 bg-ivory">
+        <div className="container-luxe max-w-3xl py-16 md:py-24">
+          <p className="text-sm text-forest/70">Last updated: {policiesUpdated}</p>
+          {sections.map((sec) => (
+            <div key={sec.heading} className="mt-10">
+              <h2 className="font-display text-2xl text-emerald">{sec.heading}</h2>
+              {sec.body.map((b, i) =>
+                Array.isArray(b) ? (
+                  <ul key={i} className="mt-4 list-disc space-y-2 pl-5 text-forest/80">
+                    {b.map((li) => (
+                      <li key={li}>{li}</li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p key={i} className="mt-4 leading-[1.7] text-forest/80">
+                    {b}
+                  </p>
+                ),
+              )}
+            </div>
+          ))}
+        </div>
+      </section>
+    </>
+  );
 }

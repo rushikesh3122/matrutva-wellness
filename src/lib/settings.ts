@@ -24,6 +24,13 @@ export type StoreSettings = {
   fssai: string;
   /** Taking orders. Off = "Coming soon": everything stays visible, buying becomes "Notify me". */
   salesOpen: boolean;
+  /** Policies: registered business name (empty = brand name) and Grievance Officer (name, designation). */
+  legalName: string;
+  grievanceOfficer: string;
+  /** Policies: hours to report a damaged/wrong item, days to return unopened, working days to refund. */
+  damageReportHours: number;
+  returnDays: number;
+  refundDays: number;
 };
 
 export const defaultSettings: StoreSettings = {
@@ -41,6 +48,11 @@ export const defaultSettings: StoreSettings = {
   cod: false,
   fssai: "",
   salesOpen: false,
+  legalName: "",
+  grievanceOfficer: "",
+  damageReportHours: 48,
+  returnDays: 7,
+  refundDays: 7,
 };
 
 /** Database row → settings, falling back to the defaults for anything missing. */
@@ -63,6 +75,11 @@ export function settingsFromRow(row: Record<string, unknown> | null | undefined)
     cod: row.cod_enabled === true,
     fssai: str("fssai", ""),
     salesOpen: row.sales_open === true,
+    legalName: str("legal_name", ""),
+    grievanceOfficer: str("grievance_officer", ""),
+    damageReportHours: num("damage_report_hours") ?? defaultSettings.damageReportHours,
+    returnDays: num("return_days") ?? defaultSettings.returnDays,
+    refundDays: num("refund_days") ?? defaultSettings.refundDays,
   };
 }
 

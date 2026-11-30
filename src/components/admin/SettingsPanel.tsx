@@ -20,6 +20,11 @@ type Form = {
   cod_enabled: boolean;
   fssai: string;
   sales_open: boolean;
+  legal_name: string;
+  grievance_officer: string;
+  damage_report_hours: string;
+  return_days: string;
+  refund_days: string;
 };
 
 const blank: Form = {
@@ -37,6 +42,11 @@ const blank: Form = {
   cod_enabled: false,
   fssai: "",
   sales_open: false,
+  legal_name: "",
+  grievance_officer: "",
+  damage_report_hours: "48",
+  return_days: "7",
+  refund_days: "7",
 };
 
 /** Store settings: contact details, WhatsApp, social links, announcement bar, shipping, cash on delivery, FSSAI. */
@@ -71,6 +81,11 @@ export function SettingsPanel() {
           cod_enabled: r.cod_enabled === true,
           fssai: text("fssai"),
           sales_open: r.sales_open === true,
+          legal_name: text("legal_name"),
+          grievance_officer: text("grievance_officer"),
+          damage_report_hours: num("damage_report_hours") || "48",
+          return_days: num("return_days") || (r.return_days === 0 ? "0" : "7"),
+          refund_days: num("refund_days") || "7",
         });
       });
   }, []);
@@ -101,6 +116,17 @@ export function SettingsPanel() {
     const fssai = f.fssai.replace(/\s/g, "");
     if (fssai && !/^\d{14}$/.test(fssai)) return setMsg("FSSAI licence numbers have 14 digits.");
 
+    const whole = (v: string, min: number, max: number) => {
+      const n = Number(v.trim());
+      return v.trim() !== "" && Number.isInteger(n) && n >= min && n <= max ? n : null;
+    };
+    const damageHours = whole(f.damage_report_hours, 1, 720);
+    const returnDays = whole(f.return_days, 0, 90);
+    const refundDays = whole(f.refund_days, 1, 60);
+    if (damageHours === null) return setMsg("Report damage within: 1 to 720 hours.");
+    if (returnDays === null) return setMsg("Return unopened within: 0 to 90 days (0 = no change-of-mind returns).");
+    if (refundDays === null) return setMsg("Refund within: 1 to 60 working days.");
+
     setBusy(true);
     const error = await updateSettings({
         whatsapp,
@@ -121,6 +147,11 @@ export function SettingsPanel() {
         cod_enabled: f.cod_enabled,
         fssai,
         sales_open: f.sales_open,
+        legal_name: f.legal_name.trim() || null,
+        grievance_officer: f.grievance_officer.trim() || null,
+        damage_report_hours: damageHours,
+        return_days: returnDays,
+        refund_days: refundDays,
     });
     if (error) {
       setBusy(false);
@@ -199,6 +230,24 @@ export function SettingsPanel() {
         </Field>
         <Field label="FSSAI licence number" hint="14 digits, shown in the footer." htmlFor="set-fssai">
           <input {...field("fssai")} inputMode="numeric" />
+        </Field>
+      </Group>
+
+      <Group title="Policies" note="Used on the Privacy, Terms, Shipping and Returns & Refunds pages.">
+        <Field label="Registered business name" hint="Empty = Matrutva Wellness." htmlFor="set-legal_name">
+          <input {...field("legal_name")} />
+        </Field>
+        <Field label="Grievance Officer" hint="Name and designation, e.g. Rushikesh, Founder. Required for online stores in India." htmlFor="set-grievance_officer">
+          <input {...field("grievance_officer")} />
+        </Field>
+        <Field label="Report damaged / wrong items within (hours)" htmlFor="set-damage_report_hours">
+          <input {...field("damage_report_hours")} inputMode="numeric" />
+        </Field>
+        <Field label="Return unopened products within (days)" hint="0 = no change-of-mind returns." htmlFor="set-return_days">
+          <input {...field("return_days")} inputMode="numeric" />
+        </Field>
+        <Field label="Refund paid within (working days)" htmlFor="set-refund_days">
+          <input {...field("refund_days")} inputMode="numeric" />
         </Field>
       </Group>
 
