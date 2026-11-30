@@ -7,21 +7,15 @@ import { formatPrice } from "@/lib/utils";
  * First drafts written for Matrutva Wellness. Have them reviewed (CA / lawyer) before you open for orders.
  * Contact details, shipping charges and cash on delivery come from /admin → Settings, so these pages
  * stay correct when you change them there.
- *
- * Fill these in when you have them (they are required for an online store in India):
+ * Business name, Grievance Officer and the time limits are also set in /admin → Settings → Policies.
  */
-export const business = {
-  /** Registered business name, e.g. "Matrutva Wellness" or "XYZ Enterprises (Matrutva Wellness)". Empty = the brand name. */
-  legalName: "",
-  /** Grievance Officer's name and designation (Consumer Protection (E-Commerce) Rules, 2020). Empty = customer care. */
-  grievanceOfficer: "",
-};
-
 export const policiesUpdated = "30 November 2026";
 
 export type PolicySection = { heading: string; body: (string | string[])[] };
 
-const name = () => business.legalName || siteConfig.name;
+const name = (s: StoreSettings) => s.legalName || siteConfig.name;
+const officer = (s: StoreSettings) => (s.grievanceOfficer ? `Grievance Officer: ${s.grievanceOfficer}. ` : "");
+const hoursText = (h: number) => `${h} hour${h === 1 ? "" : "s"}`;
 
 function contactLines(s: StoreSettings): string[] {
   return [
@@ -45,7 +39,7 @@ export function privacyPolicy(s: StoreSettings): PolicySection[] {
     {
       heading: "Who we are",
       body: [
-        `This website is run by ${name()} ("we", "us"). This policy explains what personal information we collect when you use matrutvawellness.com or order from us, why, and what you can ask us to do with it. It is written to follow India's Digital Personal Data Protection Act, 2023 and the Information Technology Act, 2000.`,
+        `This website is run by ${name(s)} ("we", "us"). This policy explains what personal information we collect when you use matrutvawellness.com or order from us, why, and what you can ask us to do with it. It is written to follow India's Digital Personal Data Protection Act, 2023 and the Information Technology Act, 2000.`,
       ],
     },
     {
@@ -114,7 +108,7 @@ export function privacyPolicy(s: StoreSettings): PolicySection[] {
       heading: "Changes and contact",
       body: [
         "If we change this policy, we will update the date at the top of this page.",
-        `${business.grievanceOfficer ? `Grievance Officer: ${business.grievanceOfficer}. ` : ""}For any privacy question or complaint, contact us:`,
+        `${officer(s)}For any privacy question or complaint, contact us:`,
         contactLines(s),
       ],
     },
@@ -126,7 +120,7 @@ export function termsAndConditions(s: StoreSettings): PolicySection[] {
     {
       heading: "About these terms",
       body: [
-        `These terms apply when you use matrutvawellness.com or buy from ${name()}. By placing an order, you agree to them. Please also read our Privacy Policy, Shipping Policy and Returns & Refunds policy, which are part of these terms.`,
+        `These terms apply when you use matrutvawellness.com or buy from ${name(s)}. By placing an order, you agree to them. Please also read our Privacy Policy, Shipping Policy and Returns & Refunds policy, which are part of these terms.`,
       ],
     },
     {
@@ -162,7 +156,7 @@ export function termsAndConditions(s: StoreSettings): PolicySection[] {
       heading: "Using this website",
       body: [
         "Please don't misuse the website, for example by trying to break its security, place fake orders, or copy its content for commercial use.",
-        `All text, photos, logos and designs on this website belong to ${name()} or are used with permission.`,
+        `All text, photos, logos and designs on this website belong to ${name(s)} or are used with permission.`,
       ],
     },
     {
@@ -175,7 +169,7 @@ export function termsAndConditions(s: StoreSettings): PolicySection[] {
       heading: "Law and disputes",
       body: [
         "These terms are governed by the laws of India. If you have a complaint, please contact us first and we will try to resolve it quickly.",
-        `${business.grievanceOfficer ? `Grievance Officer: ${business.grievanceOfficer}. ` : ""}We acknowledge complaints within 48 hours and aim to resolve them within one month.`,
+        `${officer(s)}We acknowledge complaints within 48 hours and aim to resolve them within one month.`,
         contactLines(s),
       ],
     },
@@ -214,7 +208,7 @@ export function shippingPolicy(s: StoreSettings): PolicySection[] {
     {
       heading: "Delivery problems",
       body: [
-        "Please check that the parcel is sealed and undamaged when you receive it. If it looks opened or damaged, you can refuse it, or accept it and tell us within 48 hours with photos. See our Returns & Refunds policy.",
+        `Please check that the parcel is sealed and undamaged when you receive it. If it looks opened or damaged, you can refuse it, or accept it and tell us within ${hoursText(s.damageReportHours)} with photos. See our Returns & Refunds policy.`,
         "If a parcel is returned to us because the address was wrong or nobody was available after repeated attempts, we will contact you to arrange re-delivery. Extra shipping may apply.",
       ],
     },
@@ -234,13 +228,17 @@ export function refundPolicy(s: StoreSettings): PolicySection[] {
     {
       heading: "Damaged, wrong or missing items",
       body: [
-        "Tell us within 48 hours of delivery, with your order number and clear photos of the parcel, the product and its label (and a short video of opening the parcel, if you have one).",
+        `Tell us within ${hoursText(s.damageReportHours)} of delivery, with your order number and clear photos of the parcel, the product and its label (and a short video of opening the parcel, if you have one).`,
         "Once we've checked, we will send a free replacement or give you a full refund for the affected item, as you prefer. You don't need to send the product back unless we ask, and if we do, we arrange and pay for the pickup.",
       ],
     },
     {
       heading: "Returns of unopened products",
-      body: ["If you change your mind, you can return an unopened product in its original sealed condition within 7 days of delivery. Contact us first. Return shipping is paid by you unless the item was faulty, and we refund the product price once it reaches us in sealed condition."],
+      body: [
+        s.returnDays > 0
+          ? `If you change your mind, you can return an unopened product in its original sealed condition within ${s.returnDays} day${s.returnDays === 1 ? "" : "s"} of delivery. Contact us first. Return shipping is paid by you unless the item was faulty, and we refund the product price once it reaches us in sealed condition.`
+          : "Because our products are food supplements, we can't accept returns if you change your mind. Damaged, wrong or missing items are always replaced or refunded, as above.",
+      ],
     },
     {
       heading: "What we can't accept",
@@ -259,13 +257,13 @@ export function refundPolicy(s: StoreSettings): PolicySection[] {
     {
       heading: "How refunds are paid",
       body: [
-        "Approved refunds are paid to your original payment method, or to your bank account or UPI ID for cash on delivery and bank-transfer orders, within 7 working days of approval. Your bank may take a few more days to show it.",
+        `Approved refunds are paid to your original payment method, or to your bank account or UPI ID for cash on delivery and bank-transfer orders, within ${s.refundDays} working day${s.refundDays === 1 ? "" : "s"} of approval. Your bank may take a few more days to show it.`,
         "Shipping charges are refunded when the whole order is refunded because of our mistake.",
       ],
     },
     {
       heading: "Contact us",
-      body: [`${business.grievanceOfficer ? `Grievance Officer: ${business.grievanceOfficer}. ` : ""}To start a replacement, return or refund:`, contactLines(s)],
+      body: [`${officer(s)}To start a replacement, return or refund:`, contactLines(s)],
     },
   ];
 }
