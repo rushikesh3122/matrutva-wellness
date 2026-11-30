@@ -7,15 +7,7 @@ import type { Product } from "@/types/product";
 import { useCart } from "@/context/CartContext";
 
 /** "Buy now": puts the product in the cart (once) and goes straight to checkout. */
-export function BuyNowButton({
-  product,
-  className,
-  children,
-}: {
-  product: Product;
-  className?: string;
-  children: ReactNode;
-}) {
+export function BuyNowButton({ product, className, children }: { product: Product; className?: string; children: ReactNode }) {
   const router = useRouter();
   const { items, addItem } = useCart();
   return (

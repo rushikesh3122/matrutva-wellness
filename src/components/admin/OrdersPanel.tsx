@@ -7,14 +7,7 @@ import { cn } from "@/lib/utils";
 import { WhatsAppIcon } from "@/components/ui/SocialIcons";
 import { btnCls, ghostCls, inputCls, rupees } from "./ui";
 
-const STATUSES = [
-  "new",
-  "confirmed",
-  "packed",
-  "shipped",
-  "delivered",
-  "cancelled",
-] as const;
+const STATUSES = ["new", "confirmed", "packed", "shipped", "delivered", "cancelled"] as const;
 type Status = (typeof STATUSES)[number];
 
 type Order = {
@@ -70,55 +63,25 @@ export function OrdersPanel() {
     void load();
   }, [load]);
 
-  if (!orders)
-    return (
-      <div
-        className="h-48 animate-pulse rounded-figure bg-sage/50"
-        aria-hidden
-      />
-    );
+  if (!orders) return <div className="h-48 animate-pulse rounded-figure bg-sage/50" aria-hidden />;
 
   const month = new Date().toISOString().slice(0, 7);
   const live = orders.filter((o) => o.status !== "cancelled");
   const stats = [
-    {
-      label: "New orders",
-      value: orders.filter((o) => o.status === "new").length,
-    },
-    {
-      label: "To ship",
-      value: orders.filter(
-        (o) => o.status === "confirmed" || o.status === "packed",
-      ).length,
-    },
-    {
-      label: "Orders this month",
-      value: live.filter((o) => o.created_at.startsWith(month)).length,
-    },
-    {
-      label: "Sales this month",
-      value: rupees(
-        live
-          .filter((o) => o.created_at.startsWith(month))
-          .reduce((n, o) => n + o.total, 0),
-      ),
-    },
+    { label: "New orders", value: orders.filter((o) => o.status === "new").length },
+    { label: "To ship", value: orders.filter((o) => o.status === "confirmed" || o.status === "packed").length },
+    { label: "Orders this month", value: live.filter((o) => o.created_at.startsWith(month)).length },
+    { label: "Sales this month", value: rupees(live.filter((o) => o.created_at.startsWith(month)).reduce((n, o) => n + o.total, 0)) },
   ];
-  const shown =
-    filter === "all" ? orders : orders.filter((o) => o.status === filter);
+  const shown = filter === "all" ? orders : orders.filter((o) => o.status === filter);
 
   return (
     <div>
       <dl className="grid grid-cols-2 gap-4 md:grid-cols-4">
         {stats.map((s) => (
-          <div
-            key={s.label}
-            className="rounded-2xl border border-forest/10 bg-white p-5"
-          >
+          <div key={s.label} className="rounded-2xl border border-forest/10 bg-white p-5">
             <dt className="text-sm text-forest/70">{s.label}</dt>
-            <dd className="mt-1 font-display text-3xl text-emerald">
-              {s.value}
-            </dd>
+            <dd className="mt-1 font-display text-3xl text-emerald">{s.value}</dd>
           </div>
         ))}
       </dl>
@@ -127,12 +90,7 @@ export function OrdersPanel() {
         <label htmlFor="order-filter" className="text-sm text-forest/75">
           Show
         </label>
-        <select
-          id="order-filter"
-          value={filter}
-          onChange={(e) => setFilter(e.target.value as Status | "all")}
-          className={cn(inputCls, "w-44")}
-        >
+        <select id="order-filter" value={filter} onChange={(e) => setFilter(e.target.value as Status | "all")} className={cn(inputCls, "w-44")}>
           <option value="all">All orders</option>
           {STATUSES.map((s) => (
             <option key={s} value={s}>
@@ -159,24 +117,13 @@ export function OrdersPanel() {
                 className="grid w-full grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 px-5 py-4 text-left sm:grid-cols-[9rem_1fr_7rem_6rem]"
               >
                 <span className="font-medium text-emerald">{o.number}</span>
-                <span
-                  className={cn(
-                    "justify-self-end rounded-full px-2.5 py-0.5 text-xs font-medium capitalize sm:order-3 sm:justify-self-start",
-                    badge[o.status],
-                  )}
-                >
+                <span className={cn("justify-self-end rounded-full px-2.5 py-0.5 text-xs font-medium capitalize sm:order-3 sm:justify-self-start", badge[o.status])}>
                   {o.status}
                 </span>
                 <span className="text-sm text-forest/80 sm:order-2">
-                  {o.first_name} {o.last_name} · {o.city} ·{" "}
-                  {new Date(o.created_at).toLocaleString("en-IN", {
-                    dateStyle: "medium",
-                    timeStyle: "short",
-                  })}
+                  {o.first_name} {o.last_name} · {o.city} · {new Date(o.created_at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}
                 </span>
-                <span className="justify-self-end text-sm font-medium text-emerald sm:order-4">
-                  {rupees(o.total)}
-                </span>
+                <span className="justify-self-end text-sm font-medium text-emerald sm:order-4">{rupees(o.total)}</span>
               </button>
               {open === o.id && <OrderDetail order={o} onSaved={load} />}
             </li>
@@ -187,13 +134,7 @@ export function OrdersPanel() {
   );
 }
 
-function OrderDetail({
-  order: o,
-  onSaved,
-}: {
-  order: Order;
-  onSaved: () => void;
-}) {
+function OrderDetail({ order: o, onSaved }: { order: Order; onSaved: () => void }) {
   const [status, setStatus] = useState<Status>(o.status);
   const [tracking, setTracking] = useState(o.tracking ?? "");
   const [notes, setNotes] = useState(o.admin_notes ?? "");
@@ -203,11 +144,7 @@ function OrderDetail({
   async function save() {
     setBusy(true);
     setMsg("");
-    const error = await updateOrder(o.id, {
-      status,
-      tracking: tracking || null,
-      admin_notes: notes || null,
-    });
+    const error = await updateOrder(o.id, { status, tracking: tracking || null, admin_notes: notes || null });
     setBusy(false);
     if (error) return setMsg(error);
     setMsg("Saved");
@@ -233,9 +170,7 @@ function OrderDetail({
             {o.shipping !== undefined && (
               <li className="flex justify-between gap-4 text-forest/75">
                 <span>Shipping</span>
-                <span>
-                  {o.shipping === 0 ? "Free / to confirm" : rupees(o.shipping)}
-                </span>
+                <span>{o.shipping === 0 ? "Free / to confirm" : rupees(o.shipping)}</span>
               </li>
             )}
             <li className="flex justify-between gap-4 border-t border-forest/10 pt-1 font-medium">
@@ -245,12 +180,7 @@ function OrderDetail({
           </ul>
           {o.payment_method && (
             <p className="mt-2">
-              Payment:{" "}
-              <strong className="font-medium">
-                {o.payment_method === "cod"
-                  ? "Cash on delivery"
-                  : "Before dispatch (UPI / bank)"}
-              </strong>
+              Payment: <strong className="font-medium">{o.payment_method === "cod" ? "Cash on delivery" : "Before dispatch (UPI / bank)"}</strong>
             </p>
           )}
         </div>
@@ -268,99 +198,53 @@ function OrderDetail({
         <div>
           <h3 className="eyebrow text-forest/70">Contact</h3>
           <p className="mt-2">
-            <a
-              href={`tel:+91${o.phone}`}
-              className="underline underline-offset-2"
-            >
+            <a href={`tel:+91${o.phone}`} className="underline underline-offset-2">
               +91 {o.phone}
             </a>
             {o.email && (
               <>
                 {" · "}
-                <a
-                  href={`mailto:${o.email}`}
-                  className="underline underline-offset-2"
-                >
+                <a href={`mailto:${o.email}`} className="underline underline-offset-2">
                   {o.email}
                 </a>
               </>
             )}
           </p>
-          <a
-            href={wa}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={cn(ghostCls, "mt-3")}
-          >
+          <a href={wa} target="_blank" rel="noopener noreferrer" className={cn(ghostCls, "mt-3")}>
             <WhatsAppIcon className="size-4" /> Message customer
           </a>
         </div>
         {o.gstin && <p>GSTIN: {o.gstin}</p>}
-        {o.notes && (
-          <p className="rounded-xl bg-white p-3">Customer note: {o.notes}</p>
-        )}
+        {o.notes && <p className="rounded-xl bg-white p-3">Customer note: {o.notes}</p>}
       </div>
       <div className="space-y-4">
         <div>
-          <label
-            htmlFor={`status-${o.id}`}
-            className="text-sm font-medium text-forest"
-          >
+          <label htmlFor={`status-${o.id}`} className="text-sm font-medium text-forest">
             Status
           </label>
-          <select
-            id={`status-${o.id}`}
-            value={status}
-            onChange={(e) => setStatus(e.target.value as Status)}
-            className={cn(inputCls, "mt-1.5 capitalize")}
-          >
+          <select id={`status-${o.id}`} value={status} onChange={(e) => setStatus(e.target.value as Status)} className={cn(inputCls, "mt-1.5 capitalize")}>
             {STATUSES.map((s) => (
               <option key={s} value={s}>
                 {s}
               </option>
             ))}
           </select>
-          <p className="mt-1.5 text-xs text-forest/65">
-            Confirming takes the items out of stock. Cancelling a confirmed
-            order puts them back.
-          </p>
+          <p className="mt-1.5 text-xs text-forest/65">Confirming takes the items out of stock. Cancelling a confirmed order puts them back.</p>
         </div>
         <div>
-          <label
-            htmlFor={`tracking-${o.id}`}
-            className="text-sm font-medium text-forest"
-          >
+          <label htmlFor={`tracking-${o.id}`} className="text-sm font-medium text-forest">
             Courier / tracking number
           </label>
-          <input
-            id={`tracking-${o.id}`}
-            value={tracking}
-            onChange={(e) => setTracking(e.target.value)}
-            className={cn(inputCls, "mt-1.5")}
-          />
+          <input id={`tracking-${o.id}`} value={tracking} onChange={(e) => setTracking(e.target.value)} className={cn(inputCls, "mt-1.5")} />
         </div>
         <div>
-          <label
-            htmlFor={`notes-${o.id}`}
-            className="text-sm font-medium text-forest"
-          >
+          <label htmlFor={`notes-${o.id}`} className="text-sm font-medium text-forest">
             Private notes
           </label>
-          <textarea
-            id={`notes-${o.id}`}
-            rows={2}
-            value={notes}
-            onChange={(e) => setNotes(e.target.value)}
-            className={cn(inputCls, "mt-1.5 h-auto py-2")}
-          />
+          <textarea id={`notes-${o.id}`} rows={2} value={notes} onChange={(e) => setNotes(e.target.value)} className={cn(inputCls, "mt-1.5 h-auto py-2")} />
         </div>
         <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={save}
-            disabled={busy}
-            className={btnCls}
-          >
+          <button type="button" onClick={save} disabled={busy} className={btnCls}>
             {busy ? "Saving…" : "Save changes"}
           </button>
           {msg && (
