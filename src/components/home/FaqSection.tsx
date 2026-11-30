@@ -7,7 +7,7 @@ import { FaqList } from "@/components/ui/FaqList";
 export function FaqSection({ items }: { items: { q: string; a: string }[] }) {
   return (
     <section aria-labelledby="faq-title" className="bg-ivory">
-      <div className="container-luxe pb-24 md:pb-32">
+      <div className="container-luxe pb-16 md:pb-20">
         <SectionTitle id="faq-title" eyebrow={faq.eyebrow} title={faq.title} />
         <div className="mx-auto mt-12 max-w-3xl">
           <FaqList items={items} />

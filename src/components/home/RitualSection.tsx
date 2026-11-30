@@ -5,7 +5,7 @@ import { Reveal } from "@/components/ui/Reveal";
 export function RitualSection() {
   return (
     <section id="ritual" aria-labelledby="ritual-title" className="scroll-mt-20 bg-ivory">
-      <div className="container-luxe py-24 md:py-36">
+      <div className="container-luxe py-14 md:py-20">
         <Reveal className="mx-auto max-w-xl text-center">
           <p className="eyebrow text-emerald/70">{ritual.eyebrow}</p>
           <h2

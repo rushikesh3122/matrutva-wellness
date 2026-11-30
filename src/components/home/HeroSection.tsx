@@ -9,7 +9,7 @@ export async function HeroSection() {
   const wa = whatsappHref(await getSettings(), "Hi Matrutva Wellness, I have a question about your products.");
   return (
     <section aria-labelledby="hero-title" className="bg-ivory">
-      <div className="container-luxe grid items-center gap-12 pt-10 pb-16 md:grid-cols-[1.1fr_1fr] md:gap-8 md:pt-16 lg:pt-20 lg:pb-24">
+      <div className="container-luxe grid items-center gap-12 pt-10 pb-16 md:grid-cols-[1.1fr_1fr] md:gap-8 md:pt-16 lg:pt-16 lg:pb-16">
         <div className="animate-fade-up">
           <p className="eyebrow text-emerald/70">{hero.eyebrow}</p>
           <h1

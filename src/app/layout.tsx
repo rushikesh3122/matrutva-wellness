@@ -5,6 +5,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { MobileShopBar } from "@/components/layout/MobileShopBar";
 import { ScrollDecor } from "@/components/layout/ScrollDecor";
+import { BackToTop } from "@/components/layout/BackToTop";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CartProvider } from "@/context/CartContext";
 import { CartToast } from "@/components/cart/CartToast";
@@ -118,7 +119,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           <CartProvider>
             {settings.announcements.length > 0 && <AnnouncementBar messages={settings.announcements} />}
             <Header />
-            <main id="main" className="flex-1">
+            <main id="main" tabIndex={-1} className="flex-1 outline-none">
               {children}
             </main>
             <Footer settings={settings} />
@@ -126,6 +127,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
                 added in /admin) can then still be prerendered. */}
             <Suspense fallback={null}>
               <MobileShopBar />
+              <BackToTop />
             </Suspense>
             <CartToast />
             <ScrollDecor />
