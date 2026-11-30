@@ -152,6 +152,7 @@ export function ProductCard({
           {comingSoon ? (
             <NotifyMeLink
               productName={product.name}
+              href={`/shop/${product.slug}#buy-box`}
               className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-emerald px-5 text-sm font-medium text-ivory transition-colors hover:bg-teal-deep"
             />
           ) : (

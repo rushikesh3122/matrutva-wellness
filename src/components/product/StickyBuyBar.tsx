@@ -80,6 +80,7 @@ export function StickyBuyBar({ product }: { product: Product }) {
           {comingSoon ? (
             <NotifyMeLink
               productName={product.name}
+              href="#buy-box"
               className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full bg-teal-deep px-5 text-sm font-medium text-ivory transition-colors hover:bg-emerald sm:px-7"
             >
               Notify me

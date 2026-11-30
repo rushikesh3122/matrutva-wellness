@@ -11,6 +11,7 @@ import { ProductGallery } from "@/components/product/ProductGallery";
 import { AddToCart } from "@/components/product/AddToCart";
 import { StickyBuyBar } from "@/components/product/StickyBuyBar";
 import { ComingSoonBadge, NotifyMeLink, WhenOpen } from "@/components/product/ComingSoon";
+import { WaitlistForm } from "@/components/product/WaitlistForm";
 import { LabelDetails } from "@/components/product/LabelDetails";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import { FaqList } from "@/components/ui/FaqList";
@@ -148,11 +149,14 @@ async function ProductDetails({ params }: Pick<PageProps<"/shop/[slug]">, "param
               <WhenOpen
                 fallback={
                   <>
+                    <p className="font-medium text-emerald">We&apos;re launching soon. Leave your email or mobile number and we&apos;ll tell you first.</p>
+                    <WaitlistForm productSlug={product.slug} />
                     <NotifyMeLink
                       productName={product.name}
-                      className="inline-flex h-14 w-full items-center justify-center gap-3 rounded-full bg-teal-deep px-8 font-medium text-ivory transition-colors hover:bg-emerald sm:w-auto sm:self-start"
-                    />
-                    <p className="text-sm text-forest/70">We&apos;re launching soon. Orders open shortly.</p>
+                      className="inline-flex items-center gap-2 self-start text-sm font-medium text-teal-deep underline-offset-4 hover:underline"
+                    >
+                      Or message us
+                    </NotifyMeLink>
                   </>
                 }
               >

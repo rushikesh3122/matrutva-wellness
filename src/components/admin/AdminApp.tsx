@@ -9,6 +9,7 @@ import { OrdersPanel } from "./OrdersPanel";
 import { ProductsPanel } from "./ProductsPanel";
 import { SettingsPanel } from "./SettingsPanel";
 import { ReviewsPanel } from "./ReviewsPanel";
+import { WaitlistPanel } from "./WaitlistPanel";
 
 type Gate = "loading" | "signed-out" | "not-admin" | "admin";
 
@@ -16,7 +17,7 @@ type Gate = "loading" | "signed-out" | "not-admin" | "admin";
 export function AdminApp() {
   const [gate, setGate] = useState<Gate>("loading");
   const [user, setUser] = useState<AdminUser | null>(null);
-  const [tab, setTab] = useState<"orders" | "products" | "reviews" | "settings">("orders");
+  const [tab, setTab] = useState<"orders" | "products" | "waitlist" | "reviews" | "settings">("orders");
 
   useEffect(() => {
     if (!adminConfigured) return;
@@ -60,7 +61,7 @@ export function AdminApp() {
         </div>
       </div>
       <div role="tablist" aria-label="Dashboard sections" className="mt-8 flex gap-2 overflow-x-auto border-b border-forest/10">
-        {(["orders", "products", "reviews", "settings"] as const).map((t) => (
+        {(["orders", "products", "waitlist", "reviews", "settings"] as const).map((t) => (
           <button
             key={t}
             role="tab"
@@ -72,11 +73,11 @@ export function AdminApp() {
               tab === t ? "border-teal-deep text-emerald" : "border-transparent text-forest/70 hover:text-emerald",
             )}
           >
-            {t === "products" ? "Products & stock" : t === "settings" ? "Settings" : t === "reviews" ? "Reviews" : "Orders"}
+            {t === "products" ? "Products & stock" : t === "settings" ? "Settings" : t === "reviews" ? "Reviews" : t === "waitlist" ? "Waitlist" : "Orders"}
           </button>
         ))}
       </div>
-      <div className="mt-8">{tab === "orders" ? <OrdersPanel /> : tab === "products" ? <ProductsPanel /> : tab === "reviews" ? <ReviewsPanel /> : <SettingsPanel />}</div>
+      <div className="mt-8">{tab === "orders" ? <OrdersPanel /> : tab === "products" ? <ProductsPanel /> : tab === "waitlist" ? <WaitlistPanel /> : tab === "reviews" ? <ReviewsPanel /> : <SettingsPanel />}</div>
     </div>
   );
 }

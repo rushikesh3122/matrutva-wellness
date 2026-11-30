@@ -151,3 +151,14 @@ export async function deleteReview(id: number) {
   const { error } = await getSupabase().from("reviews").delete().eq("id", id);
   return error?.message ?? null;
 }
+
+// ---------- Launch waitlist ----------
+export async function listWaitlist<T>(): Promise<Result<T[]>> {
+  const { data, error } = await getSupabase().from("waitlist").select("*").order("created_at", { ascending: false });
+  return wrap((data as T[]) ?? [], error);
+}
+
+export async function deleteWaitlistEntry(id: number) {
+  const { error } = await getSupabase().from("waitlist").delete().eq("id", id);
+  return error?.message ?? null;
+}

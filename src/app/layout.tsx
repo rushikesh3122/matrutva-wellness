@@ -6,6 +6,7 @@ import { Footer } from "@/components/layout/Footer";
 import { MobileShopBar } from "@/components/layout/MobileShopBar";
 import { ScrollDecor } from "@/components/layout/ScrollDecor";
 import { BackToTop } from "@/components/layout/BackToTop";
+import { Analytics } from "@vercel/analytics/next";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CartProvider } from "@/context/CartContext";
 import { CartToast } from "@/components/cart/CartToast";
@@ -134,6 +135,9 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           </CartProvider>
         </SettingsProvider>
         <JsonLd data={organizationJsonLd(settings)} />
+        {/* Privacy-friendly visit counts (no cookies). Turn on in Vercel → Project → Analytics, then set
+            NEXT_PUBLIC_ANALYTICS=on so the script is only requested once Vercel serves it. */}
+        {process.env.NEXT_PUBLIC_ANALYTICS === "on" && <Analytics />}
       </body>
     </html>
   );

@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { orderCta } from "@/content/home";
 import { Reveal } from "@/components/ui/Reveal";
+import { WhenOpen } from "@/components/product/ComingSoon";
+import { WaitlistForm } from "@/components/product/WaitlistForm";
 
 /** "Naturally yours." Closing order prompt on teal. */
 export function OrderCta() {
@@ -11,12 +13,21 @@ export function OrderCta() {
           {orderCta.title}
         </h2>
         <p className="mx-auto mt-6 max-w-xl text-lg leading-7 text-ivory/85">{orderCta.description}</p>
-        <Link
-          href="/shop/spirulina-capsules"
-          className="mt-10 inline-flex h-14 items-center gap-3 rounded-full bg-ivory px-8 font-medium text-emerald transition-colors hover:bg-white"
+        <WhenOpen
+          fallback={
+            <div id="waitlist" className="mx-auto mt-10 max-w-xl scroll-mt-24 text-left">
+              <p className="eyebrow mb-4 text-center text-gold-light">Launching soon · Be the first to know</p>
+              <WaitlistForm tone="dark" />
+            </div>
+          }
         >
-          {orderCta.cta}
-        </Link>
+          <Link
+            href="/shop/spirulina-capsules"
+            className="mt-10 inline-flex h-14 items-center gap-3 rounded-full bg-ivory px-8 font-medium text-emerald transition-colors hover:bg-white"
+          >
+            {orderCta.cta}
+          </Link>
+        </WhenOpen>
       </Reveal>
     </section>
   );
