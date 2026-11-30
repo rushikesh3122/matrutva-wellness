@@ -1,13 +1,16 @@
 import type { Product } from "@/types/product";
+import { ui } from "@/content/i18n/ui";
+import type { Lang } from "@/lib/i18n";
 
 /** Label details in the Figma style: usage, ingredients, a nutrition table, storage and warnings. */
-export function LabelDetails({ label }: { label: NonNullable<Product["label"]> }) {
+export function LabelDetails({ label, lang = "en" }: { label: NonNullable<Product["label"]>; lang?: Lang }) {
+  const t = ui[lang].product;
   return (
     <div className="grid gap-px overflow-hidden rounded-figure border border-forest/10 bg-forest/10 md:grid-cols-2">
       <div className="bg-ivory p-7 sm:p-9">
-        <h3 className="eyebrow text-teal-deep">Suggested use</h3>
+        <h3 className="eyebrow text-teal-deep">{t.suggestedUse}</h3>
         <p className="mt-3 text-lg leading-relaxed text-forest/80">{label.usage}</p>
-        <h3 className="eyebrow mt-8 text-teal-deep">Ingredients</h3>
+        <h3 className="eyebrow mt-8 text-teal-deep">{t.ingredients}</h3>
         <p className="mt-3 font-display text-2xl text-emerald">{label.ingredients}</p>
       </div>
       <div className="bg-ivory p-7 sm:p-9">
@@ -26,11 +29,11 @@ export function LabelDetails({ label }: { label: NonNullable<Product["label"]> }
         </table>
       </div>
       <div className="bg-ivory p-7 sm:p-9">
-        <h3 className="eyebrow text-teal-deep">Storage</h3>
+        <h3 className="eyebrow text-teal-deep">{t.storage}</h3>
         <p className="mt-3 leading-relaxed text-forest/80">{label.storage}</p>
       </div>
       <div className="bg-ivory p-7 sm:p-9">
-        <h3 className="eyebrow text-terracotta-deep">Please note</h3>
+        <h3 className="eyebrow text-terracotta-deep">{t.pleaseNote}</h3>
         <ul className="mt-3 space-y-1 leading-relaxed text-forest/80">
           {label.warnings.map((w) => (
             <li key={w}>{w}</li>

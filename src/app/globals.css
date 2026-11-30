@@ -380,3 +380,17 @@
     cursor: not-allowed;
   }
 }
+
+/* Marathi and Hindi pages: Devanagari breaks apart with letter-spacing and has no capitals, so drop
+   the tracking and uppercase styling, and set headings in Tiro Devanagari. */
+:is(:lang(mr), :lang(hi)) :is(.eyebrow, [class*="tracking-"], .uppercase):not(:lang(en)) {
+  letter-spacing: normal;
+  text-transform: none;
+}
+:is(:lang(mr), :lang(hi)) :is(h1, h2, h3, .font-display):not(:lang(en)) {
+  font-family: var(--font-devanagari), var(--font-display);
+  letter-spacing: normal;
+}
+:is(:lang(mr), :lang(hi)) .eyebrow:not(:lang(en)) {
+  font-size: 0.8rem;
+}

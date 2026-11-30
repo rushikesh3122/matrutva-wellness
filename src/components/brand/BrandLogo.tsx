@@ -166,7 +166,7 @@ export function BrandLogo({
   if (!href) {
     return (
       <span role="img" aria-label={label} className={classes}>
-        <span aria-hidden className="contents">
+        <span aria-hidden lang="en" className="contents">
           {content}
         </span>
       </span>
@@ -175,7 +175,7 @@ export function BrandLogo({
 
   return (
     <Link href={href} aria-label={label} className={classes}>
-      <span aria-hidden className="contents">
+      <span aria-hidden lang="en" className="contents">
         {content}
       </span>
     </Link>

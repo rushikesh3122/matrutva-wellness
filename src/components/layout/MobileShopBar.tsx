@@ -8,28 +8,32 @@ import { useSettings } from "@/context/SettingsContext";
 import { useCart } from "@/context/CartContext";
 import { WhatsAppIcon } from "@/components/ui/SocialIcons";
 import { cn } from "@/lib/utils";
+import { basePath, langFromPath } from "@/lib/i18n";
+import { ui } from "@/content/i18n/ui";
 
 /**
  * Sticky bottom bar on phones: Shop, Cart and a contact shortcut.
  * Shows WhatsApp once a number is set in /admin → Settings, otherwise the Contact page.
  */
 export function MobileShopBar() {
-  const pathname = usePathname();
+  const fullPath = usePathname() ?? "/";
+  const pathname = basePath(fullPath);
+  const t = ui[langFromPath(fullPath)];
   const { count } = useCart();
   const wa = whatsappHref(useSettings());
   // Product pages show their own sticky "Add to cart" bar; the checkout steps need no shop shortcuts.
   if (pathname.startsWith("/shop/") || pathname === "/cart" || pathname.startsWith("/checkout") || pathname.startsWith("/admin")) return null;
 
   const items = [
-    { href: "/shop", label: "Shop", icon: <Store className="size-5" strokeWidth={1.5} /> },
+    { href: "/shop", label: t.nav.Shop, icon: <Store className="size-5" strokeWidth={1.5} /> },
     {
       href: "/cart",
-      label: count > 0 ? `Cart (${count})` : "Cart",
+      label: count > 0 ? `${t.cart} (${count})` : t.cart,
       icon: <ShoppingBag className="size-5" strokeWidth={1.5} />,
     },
     wa
-      ? { href: wa, label: "WhatsApp", icon: <WhatsAppIcon className="size-5" />, external: true }
-      : { href: "/contact", label: "Contact", icon: <Mail className="size-5" strokeWidth={1.5} /> },
+      ? { href: wa, label: t.whatsapp, icon: <WhatsAppIcon className="size-5" />, external: true }
+      : { href: "/contact", label: t.nav.Contact, icon: <Mail className="size-5" strokeWidth={1.5} /> },
   ];
 
   return (

@@ -66,3 +66,11 @@ To use another provider (Amazon SES, ZeptoMail…), rewrite `sendEmail()` in `sr
 ## Speed
 Product, settings and review data is cached ("use cache", refreshed every few minutes and
 immediately when you save in /admin), so most visitors never reach the database.
+
+## Languages (Marathi and Hindi)
+
+- The home page and product pages also exist at `/mr` and `/hi` (for example `/mr/shop/spirulina-capsules`). Every other page is English only.
+- Text lives in `src/content/i18n/`: `ui.ts` (menus, buttons, footer), `home.ts` (home page) and `products.ts` (product words by slug).
+- Prices, photos and stock always come from /admin. If you change a product's English text in /admin, update `products.ts` too. A product without a translation shows in English.
+- Client components read the language from the URL with `useLang()` / `useUi()`. Server components take a `lang` prop.
+- Each translated page has hreflang links to the other two languages, and the sitemap lists all of them.

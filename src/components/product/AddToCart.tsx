@@ -1,5 +1,6 @@
 "use client";
 
+import { useUi } from "@/hooks/useLang";
 import { useEffect, useRef, useState } from "react";
 import { Check, Minus, Plus } from "lucide-react";
 import type { Product } from "@/types/product";
@@ -7,6 +8,7 @@ import { limitMessage, maxFor, useCart } from "@/context/CartContext";
 
 /** Quantity stepper and "Add to cart" button. */
 export function AddToCart({ product }: { product: Product }) {
+  const t = useUi().product;
   const { addItem, items, ready, setLimit, notify } = useCart();
   const max = maxFor(product);
   const inCart = items.find((i) => i.id === product.id)?.quantity ?? 0;
@@ -49,17 +51,17 @@ export function AddToCart({ product }: { product: Product }) {
       >
         {added ? (
           <>
-            <Check className="size-4" /> Added
+            <Check className="size-4" /> {t.added}
           </>
         ) : (
-          "Add to cart"
+          t.addToCart
         )}
       </button>
     </div>
       {product.inStock && left === 0 ? (
-        <p className="mt-3 text-sm text-terracotta-deep">You have all {max} available in your cart.</p>
+        <p className="mt-3 text-sm text-terracotta-deep">{t.allInCart(max)}</p>
       ) : product.fewLeft && product.maxQuantity ? (
-        <p className="mt-3 text-sm font-medium text-terracotta-deep">Only {product.maxQuantity} left</p>
+        <p className="mt-3 text-sm font-medium text-terracotta-deep">{t.onlyLeft(product.maxQuantity)}</p>
       ) : null}
     </div>
   );

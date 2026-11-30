@@ -6,6 +6,7 @@ import { useSettings } from "@/context/SettingsContext";
 import { notifyHref } from "@/lib/settings";
 import { cn } from "@/lib/utils";
 import { WaitlistForm } from "./WaitlistForm";
+import { useUi } from "@/hooks/useLang";
 
 /** True while the shop is in "Coming soon" mode (/admin → Settings → Open for orders is off). */
 export const useComingSoon = () => !useSettings().salesOpen;
@@ -17,10 +18,11 @@ export function WhenOpen({ children, fallback = null }: { children: ReactNode; f
 
 /** "Coming soon" pill, shown only in Coming soon mode. */
 export function ComingSoonBadge({ className }: { className?: string }) {
+  const t = useUi();
   if (!useComingSoon()) return null;
   return (
     <span className={cn("rounded-full bg-gold px-3 py-1 text-[0.625rem] font-semibold tracking-[0.15em] text-emerald uppercase", className)}>
-      Coming soon
+      {t.product.comingSoon}
     </span>
   );
 }
@@ -39,12 +41,13 @@ export function NotifyMeLink({
   children?: ReactNode;
 }) {
   const settings = useSettings();
+  const t = useUi();
   const href = to ?? notifyHref(settings, productName);
   const external = href.startsWith("http");
   return (
     <a href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className={className}>
       <Bell className="size-4 shrink-0" aria-hidden />
-      {children ?? "Notify me at launch"}
+      {children ?? t.product.notifyAtLaunch}
       {productName && <span className="sr-only">: {productName}</span>}
     </a>
   );

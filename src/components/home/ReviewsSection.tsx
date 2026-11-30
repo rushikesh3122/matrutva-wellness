@@ -2,14 +2,17 @@ import type { CSSProperties } from "react";
 import { Star } from "lucide-react";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import type { Review } from "@/lib/live-reviews";
+import { homeText } from "@/content/i18n/home";
+import type { Lang } from "@/lib/i18n";
 
 /** Approved customer reviews. Renders nothing until at least one is approved in /admin. */
-export function ReviewsSection({ reviews, title = "In their words." }: { reviews: Review[]; title?: string }) {
+export function ReviewsSection({ reviews, lang = "en", title }: { reviews: Review[]; lang?: Lang; title?: string }) {
   if (reviews.length === 0) return null;
+  const t = homeText[lang].reviews;
   return (
     <section aria-labelledby="reviews-title" className="border-t border-forest/10 bg-ivory">
       <div className="container-luxe py-14 md:py-20">
-        <SectionTitle id="reviews-title" eyebrow="From our customers" title={title} />
+        <SectionTitle id="reviews-title" eyebrow={t.eyebrow} title={title ?? t.title} />
         <ul className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {reviews.slice(0, 6).map((r, i) => (
             <li

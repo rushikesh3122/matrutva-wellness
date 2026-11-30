@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ArrowUp } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { basePath, langFromPath } from "@/lib/i18n";
+import { ui } from "@/content/i18n/ui";
 import { whatsappHref } from "@/lib/settings";
 import { useSettings } from "@/context/SettingsContext";
 import { WhatsAppIcon } from "@/components/ui/SocialIcons";
@@ -47,13 +49,14 @@ export function BackToTop() {
   }, [pathname]);
 
   if (pathname.startsWith("/admin") || pathname.startsWith("/checkout")) return null;
-  const raised = pathname.startsWith("/shop/");
+  const raised = basePath(pathname).startsWith("/shop/");
+  const t = ui[langFromPath(pathname)];
 
   return (
     <div className={cn("pointer-events-none fixed right-4 z-40 flex flex-col items-center gap-3 sm:right-6", raised ? "bottom-24 md:bottom-28" : "bottom-20 md:bottom-6")}>
       <button
         type="button"
-        aria-label="Back to top"
+        aria-label={t.backToTop}
         tabIndex={show ? 0 : -1}
         aria-hidden={!show}
         onClick={() => {
@@ -88,7 +91,7 @@ export function BackToTop() {
           href={wa}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Chat with us on WhatsApp"
+          aria-label={t.chatWhatsApp}
           className="pointer-events-auto hidden size-14 place-items-center rounded-full bg-[#25D366] text-white shadow-lift transition-transform duration-300 ease-luxe hover:-translate-y-1 md:grid"
         >
           <WhatsAppIcon className="size-7" />
