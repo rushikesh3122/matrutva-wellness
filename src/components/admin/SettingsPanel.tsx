@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
-import { getSettingsRow, refreshWebsite, updateSettings } from "@/backend/admin";
+import { getSettingsRow, refreshWebsite, updateSettings, uploadDocument } from "@/backend/admin";
 import { cn } from "@/lib/utils";
 import { btnCls, inputCls } from "./ui";
 
@@ -25,6 +25,9 @@ type Form = {
   damage_report_hours: string;
   return_days: string;
   refund_days: string;
+  doc_lab_report: string;
+  doc_licences: string;
+  doc_specification: string;
 };
 
 const blank: Form = {
@@ -47,6 +50,9 @@ const blank: Form = {
   damage_report_hours: "48",
   return_days: "7",
   refund_days: "7",
+  doc_lab_report: "",
+  doc_licences: "",
+  doc_specification: "",
 };
 
 /** Store settings: contact details, WhatsApp, social links, announcement bar, shipping, cash on delivery, FSSAI. */
@@ -86,6 +92,9 @@ export function SettingsPanel() {
           damage_report_hours: num("damage_report_hours") || "48",
           return_days: num("return_days") || (r.return_days === 0 ? "0" : "7"),
           refund_days: num("refund_days") || "7",
+          doc_lab_report: text("doc_lab_report"),
+          doc_licences: text("doc_licences"),
+          doc_specification: text("doc_specification"),
         });
       });
   }, []);
@@ -152,6 +161,9 @@ export function SettingsPanel() {
         damage_report_hours: damageHours,
         return_days: returnDays,
         refund_days: refundDays,
+        doc_lab_report: f.doc_lab_report || null,
+        doc_licences: f.doc_licences || null,
+        doc_specification: f.doc_specification || null,
     });
     if (error) {
       setBusy(false);
@@ -251,6 +263,18 @@ export function SettingsPanel() {
         </Field>
       </Group>
 
+      <Group title="Documents" note="Shown on the Quality page. PDF or image, up to 10 MB. Upload, then click Save settings.">
+        {(
+          [
+            ["doc_lab_report", "Batch lab report"],
+            ["doc_licences", "Licences & registrations"],
+            ["doc_specification", "Ingredient specification"],
+          ] as const
+        ).map(([key, label]) => (
+          <DocField key={key} label={label} kind={key} url={f[key]} onChange={(url) => setF((prev) => (prev ? { ...prev, [key]: url } : prev))} />
+        ))}
+      </Group>
+
       <div className="flex flex-wrap items-center gap-4">
         <button type="button" onClick={save} disabled={busy || Boolean(error)} className={btnCls}>
           {busy ? "Saving…" : "Save settings"}
@@ -261,6 +285,54 @@ export function SettingsPanel() {
           </p>
         )}
       </div>
+    </div>
+  );
+}
+
+function DocField({ label, kind, url, onChange }: { label: string; kind: string; url: string; onChange: (url: string) => void }) {
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
+  const id = `set-${kind}`;
+  return (
+    <div className="sm:col-span-2">
+      <label htmlFor={id} className="text-sm font-medium">
+        {label}
+      </label>
+      <div className="mt-1.5 flex flex-wrap items-center gap-3 text-sm">
+        {url ? (
+          <a href={url} target="_blank" rel="noopener noreferrer" className="text-teal-deep underline underline-offset-4">
+            View current file
+          </a>
+        ) : (
+          <span className="text-forest/65">Not uploaded (shows “Coming soon”)</span>
+        )}
+        <input
+          id={id}
+          type="file"
+          accept="application/pdf,image/jpeg,image/png,image/webp"
+          disabled={busy}
+          onChange={async (e) => {
+            const file = e.target.files?.[0];
+            e.target.value = "";
+            if (!file) return;
+            if (file.size > 10 * 1024 * 1024) return setErr("The file is larger than 10 MB.");
+            setBusy(true);
+            setErr("");
+            const res = await uploadDocument(kind.replace("doc_", ""), file);
+            setBusy(false);
+            if ("error" in res) setErr(res.error.includes("Bucket") ? "Run supabase/10-documents-and-limits.sql in the Supabase SQL Editor first." : res.error);
+            else onChange(res.url);
+          }}
+          className="text-sm file:mr-3 file:rounded-full file:border-0 file:bg-sage file:px-4 file:py-2 file:text-emerald"
+        />
+        {url && (
+          <button type="button" onClick={() => onChange("")} className="text-terracotta-deep underline underline-offset-4">
+            Remove
+          </button>
+        )}
+        {busy && <span>Uploading…</span>}
+      </div>
+      {err && <p className="mt-1 text-xs text-terracotta-deep">{err}</p>}
     </div>
   );
 }
