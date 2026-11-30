@@ -8,6 +8,7 @@ import type { Product } from "@/types/product";
 import { useCart } from "@/context/CartContext";
 import { cn, formatPrice } from "@/lib/utils";
 import { NotifyMeLink, useComingSoon } from "./ComingSoon";
+import { useUi } from "@/hooks/useLang";
 
 /**
  * Bottom "Add to cart" bar for product pages.
@@ -15,6 +16,7 @@ import { NotifyMeLink, useComingSoon } from "./ComingSoon";
  * screens it slides in once the main buy buttons (#buy-box) scroll out of view.
  */
 export function StickyBuyBar({ product }: { product: Product }) {
+  const t = useUi();
   const { addItem, count } = useCart();
   const comingSoon = useComingSoon();
   const [buyBoxVisible, setBuyBoxVisible] = useState(true);
@@ -62,12 +64,12 @@ export function StickyBuyBar({ product }: { product: Product }) {
           <div className="min-w-0 flex-1">
             <p className="truncate font-display text-base leading-6 sm:text-lg text-emerald">{product.name}</p>
             <p className="truncate text-xs text-forest/70">
-              {price ?? "Price coming soon"} · {product.quantity}
+              {price ?? t.product.priceSoon} · {product.quantity}
             </p>
           </div>
           <Link
             href="/cart"
-            aria-label={count > 0 ? `Cart, ${count} items` : "Cart"}
+            aria-label={t.cartItems(count)}
             className="relative grid size-11 shrink-0 place-items-center rounded-full border border-forest/20 text-emerald md:hidden"
           >
             <ShoppingBag className="size-5" strokeWidth={1.5} />
@@ -83,7 +85,7 @@ export function StickyBuyBar({ product }: { product: Product }) {
               href="#buy-box"
               className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full bg-teal-deep px-5 text-sm font-medium text-ivory transition-colors hover:bg-emerald sm:px-7"
             >
-              Notify me
+              {t.product.notifyMe}
             </NotifyMeLink>
           ) : (
           <button
@@ -99,11 +101,11 @@ export function StickyBuyBar({ product }: { product: Product }) {
           >
             {added ? (
               <>
-                <Check className="size-4" aria-hidden /> Added
+                <Check className="size-4" aria-hidden /> {t.product.added}
               </>
             ) : (
               <>
-                Add to cart
+                {t.product.addToCart}
                 {price && <span className="hidden sm:inline">· {price}</span>}
               </>
             )}

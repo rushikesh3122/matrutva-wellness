@@ -4,6 +4,7 @@ import { footerNav, legalNav, siteConfig } from "@/lib/site";
 import { whatsappHref, type StoreSettings } from "@/lib/settings";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { FacebookIcon, InstagramIcon, WhatsAppIcon, YoutubeIcon } from "@/components/ui/SocialIcons";
+import { FooterText, LocalLink, NavText, ShopNowText } from "./LocalText";
 
 /** Cached so the footer stays fully prerendered (Next.js Cache Components). */
 async function CopyrightYear() {
@@ -33,21 +34,21 @@ export function Footer({ settings: s }: { settings: StoreSettings }) {
         <div className="md:col-span-2 lg:col-span-1">
           <BrandLogo variant="horizontal" tone="light" size="md" href="/" />
           <p className="mt-6 max-w-xs text-sm leading-relaxed text-ivory/75">
-            Pure spirulina, grown with care and packed without fillers. Nourishment with a mother&apos;s care.
+            <FooterText k="about" />
           </p>
-          <Link
+          <LocalLink
             href={wa ?? "/shop/spirulina-capsules"}
             className="mt-7 inline-flex items-center gap-2 rounded-full bg-gold px-5 py-2.5 text-sm font-medium text-emerald transition-colors hover:bg-gold-light"
           >
             {wa ? (
               <>
                 <WhatsAppIcon className="size-4" />
-                Order on WhatsApp
+                <FooterText k="orderWhatsApp" />
               </>
             ) : (
-              "Shop now"
+              <ShopNowText />
             )}
-          </Link>
+          </LocalLink>
           {socials.length > 0 && (
             <ul className="mt-7 flex gap-3" aria-label="Follow us">
               {socials.map(({ label, href, Icon }) => (
@@ -71,13 +72,15 @@ export function Footer({ settings: s }: { settings: StoreSettings }) {
         <nav aria-label="Footer" className="grid grid-cols-2 gap-10 sm:grid-cols-3 md:col-span-2 lg:col-span-3">
           {footerNav.map((group) => (
             <div key={group.title}>
-              <h2 className="font-mono text-xs tracking-[0.24em] text-gold-light uppercase">{group.title}</h2>
+              <h2 className="font-mono text-xs tracking-[0.24em] text-gold-light uppercase">
+                <NavText label={group.title} />
+              </h2>
               <ul className="mt-5 space-y-2 text-sm">
                 {group.links.map((l) => (
                   <li key={l.href}>
-                    <Link href={l.href} className={linkClass}>
-                      {l.label}
-                    </Link>
+                    <LocalLink href={l.href} className={linkClass}>
+                      <NavText label={l.label} />
+                    </LocalLink>
                   </li>
                 ))}
               </ul>
@@ -87,7 +90,9 @@ export function Footer({ settings: s }: { settings: StoreSettings }) {
 
         {/* Contact */}
         <div className="md:col-span-2 lg:col-span-1">
-          <h2 className="font-mono text-xs tracking-[0.24em] text-gold-light uppercase">Get in touch</h2>
+          <h2 className="font-mono text-xs tracking-[0.24em] text-gold-light uppercase">
+            <FooterText k="getInTouch" />
+          </h2>
           <ul className="mt-5 space-y-4 text-sm text-ivory/75">
             <li className="flex gap-3">
               <Mail className="mt-0.5 size-4 shrink-0 text-ivory/60" strokeWidth={1.5} aria-hidden />
@@ -118,7 +123,7 @@ export function Footer({ settings: s }: { settings: StoreSettings }) {
             href="/contact"
             className="mt-6 inline-flex items-center gap-1.5 py-1 text-sm text-ivory transition-colors hover:text-gold-light"
           >
-            Contact page
+            <FooterText k="contactPage" />
             <ArrowUpRight className="size-4" strokeWidth={1.5} aria-hidden />
           </Link>
         </div>
@@ -127,9 +132,7 @@ export function Footer({ settings: s }: { settings: StoreSettings }) {
       {/* Disclaimer */}
       <div className="container-luxe">
         <p className="border-t border-ivory/15 py-7 text-xs leading-relaxed text-ivory/65">
-          {siteConfig.name} products are food supplements. They are not intended to diagnose, treat, cure or prevent any
-          disease. Consult your healthcare professional before use, especially if you are pregnant, nursing or taking
-          medication.
+          {siteConfig.name} <FooterText k="disclaimer" />
         </p>
       </div>
 
@@ -137,14 +140,14 @@ export function Footer({ settings: s }: { settings: StoreSettings }) {
       <div className="bg-forest">
         <div className="container-luxe flex flex-col gap-3 py-5 text-xs text-ivory/70 md:flex-row md:items-center md:justify-between">
           <p>
-            © <CopyrightYear /> {siteConfig.name}. All rights reserved. · Made in India
+            © <CopyrightYear /> {siteConfig.name}. <FooterText k="rights" /> · <FooterText k="madeInIndia" />
             {s.fssai && <> · FSSAI Lic. No. {s.fssai}</>}
           </p>
           <ul className="flex flex-wrap gap-x-6 gap-y-1" aria-label="Legal">
             {legalNav.map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className="inline-block py-1.5 transition-colors hover:text-ivory">
-                  {l.label}
+                  <NavText label={l.label} />
                 </Link>
               </li>
             ))}

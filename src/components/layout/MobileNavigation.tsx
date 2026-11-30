@@ -12,12 +12,16 @@ import { useLockBody } from "@/hooks/useLockBody";
 import { useSettings } from "@/context/SettingsContext";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { FeatherWave } from "@/components/brand/FeatherWave";
+import { LanguageSwitch } from "./LanguageSwitch";
+import { basePath, langFromPath, localHref } from "@/lib/i18n";
+import { navLabel, ui } from "@/content/i18n/ui";
 
 type MobileNavigationProps = { open: boolean; onClose: () => void };
 
 /** Slide-in navigation drawer for mobile and tablet (below 1280px). */
 export function MobileNavigation({ open, onClose }: MobileNavigationProps) {
-  const pathname = usePathname();
+  const pathname = usePathname() ?? "/";
+  const lang = langFromPath(pathname);
   const settings = useSettings();
   useLockBody(open, onClose);
 
@@ -40,7 +44,7 @@ export function MobileNavigation({ open, onClose }: MobileNavigationProps) {
               id="mobile-navigation"
               role="dialog"
               aria-modal="true"
-              aria-label="Menu"
+              aria-label={ui[lang].menu}
               className="fixed inset-y-0 right-0 z-50 flex w-[88%] max-w-sm flex-col overflow-y-auto bg-ivory shadow-lift xl:hidden"
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
@@ -48,17 +52,18 @@ export function MobileNavigation({ open, onClose }: MobileNavigationProps) {
               transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
             >
               <div className="flex items-center justify-between border-b border-gold/20 px-6 py-5">
-                <BrandLogo variant="horizontal" href="/" />
+                <BrandLogo variant="horizontal" href={localHref(lang, "/")} />
                 <button
                   type="button"
                   onClick={onClose}
-                  aria-label="Close menu"
+                  aria-label={ui[lang].closeMenu}
                   className="grid size-10 place-items-center rounded-full text-emerald transition hover:bg-emerald/5"
                 >
                   <X className="size-5" />
                 </button>
               </div>
 
+              <LanguageSwitch className="px-6 pt-5" onNavigate={onClose} />
               <nav aria-label="Mobile" className="flex-1 px-6 py-4">
                 <m.ul
                   initial="hidden"
@@ -73,7 +78,7 @@ export function MobileNavigation({ open, onClose }: MobileNavigationProps) {
                   }}
                 >
                   {allPages.map((item) => {
-                    const active = isActivePath(pathname, item.href);
+                    const active = isActivePath(basePath(pathname), item.href);
                     return (
                       <m.li
                         key={item.href}
@@ -84,7 +89,7 @@ export function MobileNavigation({ open, onClose }: MobileNavigationProps) {
                         className="border-b border-gold/15"
                       >
                         <Link
-                          href={item.href}
+                          href={localHref(lang, item.href)}
                           onClick={onClose}
                           aria-current={active ? "page" : undefined}
                           className={cn(
@@ -94,7 +99,7 @@ export function MobileNavigation({ open, onClose }: MobileNavigationProps) {
                               : "text-emerald hover:text-teal",
                           )}
                         >
-                          {item.label}
+                          {navLabel(lang, item.label)}
                           <span
                             aria-hidden
                             className={cn(

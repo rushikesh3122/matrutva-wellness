@@ -6,6 +6,7 @@ import { Footer } from "@/components/layout/Footer";
 import { MobileShopBar } from "@/components/layout/MobileShopBar";
 import { ScrollDecor } from "@/components/layout/ScrollDecor";
 import { BackToTop } from "@/components/layout/BackToTop";
+import { LangScope } from "@/components/layout/LangScope";
 import { Analytics } from "@vercel/analytics/next";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CartProvider } from "@/context/CartContext";
@@ -118,6 +119,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <SettingsProvider value={settings}>
           <CartProvider>
+            <LangScope>
             {settings.announcements.length > 0 && <AnnouncementBar messages={settings.announcements} />}
             <Header />
             <main id="main" tabIndex={-1} className="flex-1 outline-none">
@@ -132,6 +134,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             </Suspense>
             <CartToast />
             <ScrollDecor />
+            </LangScope>
           </CartProvider>
         </SettingsProvider>
         <JsonLd data={organizationJsonLd(settings)} />

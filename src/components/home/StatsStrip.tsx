@@ -1,8 +1,10 @@
 import type { CSSProperties } from "react";
-import { stats } from "@/content/home";
+import { homeText } from "@/content/i18n/home";
+import type { Lang } from "@/lib/i18n";
 
 /** Four headline figures between thin rules, as in the Figma design. */
-export function StatsStrip() {
+export function StatsStrip({ lang = "en" }: { lang?: Lang }) {
+  const stats = homeText[lang].stats;
   return (
     <section aria-label="At a glance" className="border-y border-forest/10 bg-ivory">
       <dl className="container-luxe grid grid-cols-2 gap-y-10 py-14 md:grid-cols-4 md:py-16">

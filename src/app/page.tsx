@@ -1,42 +1,15 @@
 import type { Metadata } from "next";
-import {
-  FaqSection,
-  HeroSection,
-  InsideSection,
-  OrderCta,
-  ProductStory,
-  PromiseSection,
-  ReviewsSection,
-  RitualSection,
-  StatsStrip,
-} from "@/components/home";
-import { getReviews } from "@/lib/live-reviews";
-import { getLiveProducts } from "@/lib/live-products";
-import { siteConfig } from "@/lib/site";
+import { HomePage } from "@/components/home/HomePage";
+import { homeText } from "@/content/i18n/home";
+import { alternatesFor } from "@/lib/i18n";
 
 export const metadata: Metadata = {
-  title: { absolute: `${siteConfig.name} | Pure Spirulina Capsules, Nothing Else` },
-  description:
-    "Matrutva Wellness Spirulina Capsules: 100% spirulina, no fillers, two capsules a day. Nourishment with a mother's care.",
-  alternates: { canonical: "/" },
+  title: { absolute: homeText.en.meta.title },
+  description: homeText.en.meta.description,
+  alternates: alternatesFor("/", "en"),
 };
 
-/** Homepage in the Figma style, focused on our one product: Spirulina Capsules. */
-export default async function HomePage() {
-  const [[spirulina], reviews] = await Promise.all([getLiveProducts(), getReviews()]);
-  return (
-    <>
-      <HeroSection />
-      <StatsStrip />
-      <div id="products" className="scroll-mt-20">
-        <ProductStory product={spirulina} />
-      </div>
-      <InsideSection product={spirulina} />
-      <PromiseSection />
-      <RitualSection />
-      <ReviewsSection reviews={reviews} />
-      {spirulina.faq && <FaqSection items={spirulina.faq} />}
-      <OrderCta />
-    </>
-  );
+/** Homepage in the Figma style. Marathi and Hindi versions live at /mr and /hi. */
+export default function Page() {
+  return <HomePage />;
 }

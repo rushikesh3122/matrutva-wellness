@@ -1,8 +1,10 @@
-import { ritual } from "@/content/home";
+import { homeText } from "@/content/i18n/home";
+import type { Lang } from "@/lib/i18n";
 import { Reveal } from "@/components/ui/Reveal";
 
 /** "Small ritual. Long arc." Three numbered steps. */
-export function RitualSection() {
+export function RitualSection({ lang = "en" }: { lang?: Lang }) {
+  const ritual = homeText[lang].ritual;
   return (
     <section id="ritual" aria-labelledby="ritual-title" className="scroll-mt-20 bg-ivory">
       <div className="container-luxe py-14 md:py-20">

@@ -8,6 +8,10 @@ import { cn } from "@/lib/utils";
 import { useCart } from "@/context/CartContext";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { DesktopNavigation } from "./DesktopNavigation";
+import { LanguageSwitch } from "./LanguageSwitch";
+import { useLang } from "@/hooks/useLang";
+import { ui } from "@/content/i18n/ui";
+import { localHref } from "@/lib/i18n";
 
 // The menu drawer loads only when first opened, keeping the initial page light.
 const MobileNavigation = dynamic(() => import("./MobileNavigation").then((m) => m.MobileNavigation), { ssr: false });
@@ -21,6 +25,8 @@ const iconBtn =
  */
 export function Header() {
   const { count } = useCart();
+  const lang = useLang();
+  const t = ui[lang];
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [menuUsed, setMenuUsed] = useState(false);
@@ -42,12 +48,13 @@ export function Header() {
         )}
       >
         <div className="container-luxe flex h-18 items-center justify-between gap-6 md:h-21">
-          <BrandLogo variant="wordmark" size="sm" />
+          <BrandLogo variant="wordmark" size="sm" href={localHref(lang, "/")} />
 
           <DesktopNavigation className="hidden lg:block" />
 
           <div className="flex items-center gap-1 sm:gap-2">
-            <Link href="/cart" aria-label={`Shopping cart, ${count} ${count === 1 ? "item" : "items"}`} className={iconBtn}>
+            <LanguageSwitch className="mr-0.5 sm:mr-1" />
+            <Link href="/cart" aria-label={t.cartItems(count)} className={iconBtn}>
               <ShoppingBag className="size-[1.15rem]" strokeWidth={1.5} />
               {count > 0 && (
                 <span
@@ -59,10 +66,10 @@ export function Header() {
               )}
             </Link>
             <Link
-              href="/shop/spirulina-capsules"
+              href={localHref(lang, "/shop/spirulina-capsules")}
               className="hidden items-center gap-2 rounded-full bg-emerald px-5 py-2.5 font-mono text-sm tracking-[0.15em] text-ivory uppercase transition-colors hover:bg-teal-deep sm:inline-flex"
             >
-              Shop now
+              {t.shopNow}
             </Link>
             <button
               type="button"
@@ -70,7 +77,7 @@ export function Header() {
                 setMenuUsed(true);
                 setMenuOpen(true);
               }}
-              aria-label="Open menu"
+              aria-label={t.openMenu}
               aria-expanded={menuOpen}
               aria-controls="mobile-navigation"
               className={cn(iconBtn, "lg:hidden")}

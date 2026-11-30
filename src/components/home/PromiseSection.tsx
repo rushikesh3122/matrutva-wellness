@@ -1,8 +1,10 @@
-import { promise } from "@/content/home";
+import { homeText } from "@/content/i18n/home";
+import type { Lang } from "@/lib/i18n";
 import { Reveal } from "@/components/ui/Reveal";
 
 /** "The Matrutva Promise": centred statement on deep green. */
-export function PromiseSection() {
+export function PromiseSection({ lang = "en" }: { lang?: Lang }) {
+  const promise = homeText[lang].promise;
   return (
     <section id="promise" aria-labelledby="promise-title" className="scroll-mt-20 bg-emerald text-ivory">
       <Reveal className="mx-auto max-w-[48rem] px-6 py-16 text-center sm:px-10 md:py-24">

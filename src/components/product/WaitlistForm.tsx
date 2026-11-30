@@ -4,6 +4,8 @@ import { useId, useRef, useState, type FormEvent } from "react";
 import { Bell, Check } from "lucide-react";
 import { rpc } from "@/backend/supabase/rest";
 import { cn } from "@/lib/utils";
+import { useLang } from "@/hooks/useLang";
+import { ui } from "@/content/i18n/ui";
 
 /**
  * "Tell me at launch" sign-up: an email or mobile number goes to the waitlist (see supabase/11-waitlist.sql),
@@ -19,6 +21,8 @@ export function WaitlistForm({
   className?: string;
 }) {
   const id = useId();
+  const lang = useLang();
+  const t = ui[lang].waitlist;
   const trap = useRef<HTMLInputElement>(null);
   const [state, setState] = useState<"idle" | "busy" | "added" | "already">(
     "idle",
@@ -41,8 +45,12 @@ export function WaitlistForm({
     setState("idle");
     setError(
       res.status === 0
-        ? "We couldn't reach the server. Please try again."
-        : (res.message ?? "Something went wrong. Please try again."),
+        ? t.offline
+        : lang === "en"
+          ? (res.message ?? t.failed)
+          : res.message?.startsWith("Please enter")
+            ? t.invalid
+            : t.failed,
     );
   }
 
@@ -58,9 +66,7 @@ export function WaitlistForm({
         )}
       >
         <Check className="size-5 shrink-0" aria-hidden />
-        {state === "added"
-          ? "You're on the list. We'll tell you the moment orders open."
-          : "You're already on the list. We'll be in touch at launch."}
+        {state === "added" ? t.added : t.already}
       </p>
     );
   }
@@ -76,18 +82,18 @@ export function WaitlistForm({
     <form onSubmit={submit} className={cn("w-full", className)} noValidate>
       <div className="flex flex-col gap-3 sm:flex-row">
         <label htmlFor={`${id}-name`} className="sr-only">
-          Your name (optional)
+          {t.nameLabel}
         </label>
         <input
           id={`${id}-name`}
           name="name"
           autoComplete="given-name"
           maxLength={80}
-          placeholder="Your name"
+          placeholder={t.name}
           className={cn(field, "sm:max-w-[11rem]")}
         />
         <label htmlFor={`${id}-contact`} className="sr-only">
-          Email or mobile number
+          {t.contact}
         </label>
         <input
           id={`${id}-contact`}
@@ -95,7 +101,7 @@ export function WaitlistForm({
           required
           maxLength={120}
           autoComplete="email"
-          placeholder="Email or mobile number"
+          placeholder={t.contact}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? `${id}-err` : undefined}
           className={field}
@@ -119,7 +125,7 @@ export function WaitlistForm({
           )}
         >
           <Bell className="size-4" aria-hidden />
-          {state === "busy" ? "Adding…" : "Notify me"}
+          {state === "busy" ? t.busy : t.submit}
         </button>
       </div>
       {error && (
@@ -140,7 +146,7 @@ export function WaitlistForm({
           dark ? "text-ivory/70" : "text-forest/65",
         )}
       >
-        One message at launch. No spam, and we never share your details.
+        {t.privacy}
       </p>
     </form>
   );
