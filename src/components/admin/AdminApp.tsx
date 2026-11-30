@@ -2,13 +2,21 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import { LogOut } from "lucide-react";
-import { adminConfigured, isAdmin, signIn, signOut, watchAdminUser, type AdminUser } from "@/backend/admin";
+import {
+  adminConfigured,
+  isAdmin,
+  signIn,
+  signOut,
+  watchAdminUser,
+  type AdminUser,
+} from "@/backend/admin";
 import { cn } from "@/lib/utils";
 import { btnCls, ghostCls, inputCls } from "./ui";
 import { OrdersPanel } from "./OrdersPanel";
 import { ProductsPanel } from "./ProductsPanel";
 import { SettingsPanel } from "./SettingsPanel";
 import { ReviewsPanel } from "./ReviewsPanel";
+import { WaitlistPanel } from "./WaitlistPanel";
 
 type Gate = "loading" | "signed-out" | "not-admin" | "admin";
 
@@ -16,7 +24,9 @@ type Gate = "loading" | "signed-out" | "not-admin" | "admin";
 export function AdminApp() {
   const [gate, setGate] = useState<Gate>("loading");
   const [user, setUser] = useState<AdminUser | null>(null);
-  const [tab, setTab] = useState<"orders" | "products" | "reviews" | "settings">("orders");
+  const [tab, setTab] = useState<
+    "orders" | "products" | "waitlist" | "reviews" | "settings"
+  >("orders");
 
   useEffect(() => {
     if (!adminConfigured) return;
@@ -28,17 +38,33 @@ export function AdminApp() {
   }, []);
 
   if (!adminConfigured) {
-    return <p className="text-forest/80">The database is not configured. Add the Supabase values to the .env file.</p>;
+    return (
+      <p className="text-forest/80">
+        The database is not configured. Add the Supabase values to the .env
+        file.
+      </p>
+    );
   }
-  if (gate === "loading") return <div className="h-64 animate-pulse rounded-figure bg-sage/50" aria-hidden />;
+  if (gate === "loading")
+    return (
+      <div
+        className="h-64 animate-pulse rounded-figure bg-sage/50"
+        aria-hidden
+      />
+    );
   if (gate === "signed-out") return <SignIn />;
   if (gate === "not-admin") {
     return (
       <div className="mx-auto max-w-md rounded-figure border border-forest/10 bg-white p-8 text-center">
         <p className="text-forest/80">
-          {user?.email} is signed in but is not an admin. Add it to the <code>admins</code> table (see supabase/schema.sql).
+          {user?.email} is signed in but is not an admin. Add it to the{" "}
+          <code>admins</code> table (see supabase/schema.sql).
         </p>
-        <button type="button" className={cn(ghostCls, "mt-6")} onClick={() => void signOut()}>
+        <button
+          type="button"
+          className={cn(ghostCls, "mt-6")}
+          onClick={() => void signOut()}
+        >
           Sign out
         </button>
       </div>
@@ -54,13 +80,23 @@ export function AdminApp() {
         </div>
         <div className="flex items-center gap-3 text-sm text-forest/70">
           <span className="hidden sm:inline">{user?.email}</span>
-          <button type="button" className={ghostCls} onClick={() => void signOut()}>
+          <button
+            type="button"
+            className={ghostCls}
+            onClick={() => void signOut()}
+          >
             <LogOut className="size-4" aria-hidden /> Sign out
           </button>
         </div>
       </div>
-      <div role="tablist" aria-label="Dashboard sections" className="mt-8 flex gap-2 overflow-x-auto border-b border-forest/10">
-        {(["orders", "products", "reviews", "settings"] as const).map((t) => (
+      <div
+        role="tablist"
+        aria-label="Dashboard sections"
+        className="mt-8 flex gap-2 overflow-x-auto border-b border-forest/10"
+      >
+        {(
+          ["orders", "products", "waitlist", "reviews", "settings"] as const
+        ).map((t) => (
           <button
             key={t}
             role="tab"
@@ -69,14 +105,36 @@ export function AdminApp() {
             onClick={() => setTab(t)}
             className={cn(
               "-mb-px shrink-0 border-b-2 px-4 py-3 text-sm font-medium capitalize",
-              tab === t ? "border-teal-deep text-emerald" : "border-transparent text-forest/70 hover:text-emerald",
+              tab === t
+                ? "border-teal-deep text-emerald"
+                : "border-transparent text-forest/70 hover:text-emerald",
             )}
           >
-            {t === "products" ? "Products & stock" : t === "settings" ? "Settings" : t === "reviews" ? "Reviews" : "Orders"}
+            {t === "products"
+              ? "Products & stock"
+              : t === "settings"
+                ? "Settings"
+                : t === "reviews"
+                  ? "Reviews"
+                  : t === "waitlist"
+                    ? "Waitlist"
+                    : "Orders"}
           </button>
         ))}
       </div>
-      <div className="mt-8">{tab === "orders" ? <OrdersPanel /> : tab === "products" ? <ProductsPanel /> : tab === "reviews" ? <ReviewsPanel /> : <SettingsPanel />}</div>
+      <div className="mt-8">
+        {tab === "orders" ? (
+          <OrdersPanel />
+        ) : tab === "products" ? (
+          <ProductsPanel />
+        ) : tab === "waitlist" ? (
+          <WaitlistPanel />
+        ) : tab === "reviews" ? (
+          <ReviewsPanel />
+        ) : (
+          <SettingsPanel />
+        )}
+      </div>
     </div>
   );
 }
@@ -97,13 +155,30 @@ function SignIn() {
   }
 
   return (
-    <form onSubmit={submit} className="mx-auto max-w-sm rounded-figure border border-forest/10 bg-white p-8">
+    <form
+      onSubmit={submit}
+      className="mx-auto max-w-sm rounded-figure border border-forest/10 bg-white p-8"
+    >
       <h1 className="font-display text-3xl text-emerald">Admin sign in</h1>
-      <label htmlFor="admin-email" className="mt-6 block text-sm font-medium text-forest">
+      <label
+        htmlFor="admin-email"
+        className="mt-6 block text-sm font-medium text-forest"
+      >
         Email
       </label>
-      <input id="admin-email" type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} className={cn(inputCls, "mt-1.5")} />
-      <label htmlFor="admin-password" className="mt-4 block text-sm font-medium text-forest">
+      <input
+        id="admin-email"
+        type="email"
+        autoComplete="username"
+        required
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+        className={cn(inputCls, "mt-1.5")}
+      />
+      <label
+        htmlFor="admin-password"
+        className="mt-4 block text-sm font-medium text-forest"
+      >
         Password
       </label>
       <input
@@ -120,7 +195,11 @@ function SignIn() {
           {error}
         </p>
       )}
-      <button type="submit" disabled={busy} className={cn(btnCls, "mt-6 w-full")}>
+      <button
+        type="submit"
+        disabled={busy}
+        className={cn(btnCls, "mt-6 w-full")}
+      >
         {busy ? "Signing in…" : "Sign in"}
       </button>
     </form>

@@ -34,10 +34,18 @@ export function ProductGallery({ images }: { images: ProductImage[] }) {
                 aria-pressed={i === active}
                 className={cn(
                   "relative block aspect-square w-full overflow-hidden rounded-2xl bg-white ring-1 transition",
-                  i === active ? "ring-emerald" : "ring-forest/10 hover:ring-forest/30",
+                  i === active
+                    ? "ring-emerald"
+                    : "ring-forest/10 hover:ring-forest/30",
                 )}
               >
-                <Image src={img.src} alt="" fill sizes="120px" className="object-cover" />
+                <Image
+                  src={img.src}
+                  alt=""
+                  fill
+                  sizes="120px"
+                  className="object-cover"
+                />
               </button>
             </li>
           ))}
