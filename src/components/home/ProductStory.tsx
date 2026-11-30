@@ -25,7 +25,7 @@ export function ProductStory({
   const price = product.price ? formatPrice(product.price) : null;
   return (
     <section id={product.slug} aria-labelledby={`${product.slug}-title`} className="scroll-mt-24 border-b border-forest/10 bg-ivory">
-      <div className="container-luxe grid items-center gap-10 py-16 md:grid-cols-2 md:gap-16 md:py-24 lg:gap-24 lg:py-28">
+      <div className="container-luxe grid items-center gap-10 py-12 md:grid-cols-2 md:gap-16 md:py-16 lg:gap-24 lg:py-20">
         <div className={cn("mx-auto w-full max-w-md", !priority && "reveal", !imageFirst && "md:order-2")}>
           <Link href={`/shop/${product.slug}`} className="relative block aspect-[4/5] overflow-hidden rounded-figure bg-white">
             <Image

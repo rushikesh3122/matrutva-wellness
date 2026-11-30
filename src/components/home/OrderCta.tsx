@@ -6,7 +6,7 @@ import { Reveal } from "@/components/ui/Reveal";
 export function OrderCta() {
   return (
     <section aria-labelledby="order-title" className="bg-teal-deep text-ivory">
-      <Reveal className="mx-auto max-w-[42rem] px-6 py-28 text-center sm:px-10 md:py-36">
+      <Reveal className="mx-auto max-w-[42rem] px-6 py-16 text-center sm:px-10 md:py-24">
         <h2 id="order-title" className="font-display text-[clamp(2.75rem,1.8rem+3.2vw,4.1rem)] leading-none font-light tracking-[-0.02em] text-ivory">
           {orderCta.title}
         </h2>

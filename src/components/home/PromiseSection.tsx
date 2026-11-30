@@ -5,7 +5,7 @@ import { Reveal } from "@/components/ui/Reveal";
 export function PromiseSection() {
   return (
     <section id="promise" aria-labelledby="promise-title" className="scroll-mt-20 bg-emerald text-ivory">
-      <Reveal className="mx-auto max-w-[48rem] px-6 py-28 text-center sm:px-10 md:py-40">
+      <Reveal className="mx-auto max-w-[48rem] px-6 py-16 text-center sm:px-10 md:py-24">
         <p lang="sa" className="font-devanagari text-[clamp(2.25rem,1.8rem+1.6vw,3rem)] leading-tight text-gold">
           {promise.devanagari}
         </p>

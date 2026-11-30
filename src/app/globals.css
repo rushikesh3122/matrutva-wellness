@@ -182,10 +182,10 @@
 
   /* Vertical rhythm for page sections */
   .section-y {
-    @apply py-16 sm:py-20 lg:py-28;
+    @apply py-12 sm:py-16 lg:py-20;
   }
   .section-y-sm {
-    @apply py-10 sm:py-14 lg:py-16;
+    @apply py-8 sm:py-10 lg:py-12;
   }
 
   /* Uppercase spaced label, like "W E L L N E S S" in the wordmark */
@@ -356,4 +356,27 @@
 .nav-underline[aria-current="page"]::after {
   scale: 1 1;
   transform-origin: left;
+}
+
+/* Brand cursor on mouse/trackpad devices: a gold ring with an emerald dot, and a small leaf on links and buttons.
+   Plain CSS cursors, so there's no lag and no JavaScript. Text fields keep the normal text cursor. */
+@media (hover: hover) and (pointer: fine) {
+  html {
+    cursor: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2232%22%20height=%2232%22%20viewBox=%220%200%2032%2032%22%3E%3Ccircle%20cx=%2216%22%20cy=%2216%22%20r=%2211%22%20fill=%22none%22%20stroke=%22%23e7a53a%22%20stroke-width=%221.5%22/%3E%3Ccircle%20cx=%2216%22%20cy=%2216%22%20r=%223.5%22%20fill=%22%23123324%22%20stroke=%22%23f6f3ec%22%20stroke-width=%221%22/%3E%3C/svg%3E") 16 16, auto;
+  }
+  a,
+  button,
+  summary,
+  label,
+  select,
+  [role="button"] {
+    cursor: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2240%22%20height=%2240%22%20viewBox=%220%200%2040%2040%22%3E%3Ccircle%20cx=%2220%22%20cy=%2220%22%20r=%2215%22%20fill=%22%23e7a53a%22%20fill-opacity=%220.18%22%20stroke=%22%23e7a53a%22%20stroke-width=%221.5%22/%3E%3Cpath%20d=%22M20%2012C25%2016%2026%2022%2020%2028C14%2022%2015%2016%2020%2012Z%22%20fill=%22%231e6a4e%22/%3E%3C/svg%3E") 20 20, pointer;
+  }
+  input:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"]),
+  textarea {
+    cursor: text;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
 }

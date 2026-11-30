@@ -9,7 +9,7 @@ export function InsideSection({ product }: { product: Product }) {
   if (!product.label) return null;
   return (
     <section aria-labelledby="inside-title" className="border-b border-forest/10 bg-ivory">
-      <div className="container-luxe py-24 md:py-32">
+      <div className="container-luxe py-14 md:py-20">
         <SectionTitle id="inside-title" eyebrow={inside.eyebrow} title={inside.title} description={inside.description} />
         <Reveal className="mx-auto mt-14 max-w-5xl">
           <LabelDetails label={product.label} />

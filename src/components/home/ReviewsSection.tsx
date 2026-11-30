@@ -8,7 +8,7 @@ export function ReviewsSection({ reviews, title = "In their words." }: { reviews
   if (reviews.length === 0) return null;
   return (
     <section aria-labelledby="reviews-title" className="border-t border-forest/10 bg-ivory">
-      <div className="container-luxe py-24 md:py-28">
+      <div className="container-luxe py-14 md:py-20">
         <SectionTitle id="reviews-title" eyebrow="From our customers" title={title} />
         <ul className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {reviews.slice(0, 6).map((r, i) => (
