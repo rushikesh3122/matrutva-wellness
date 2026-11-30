@@ -24,8 +24,8 @@ export const hero = {
 };
 
 export const stats = [
-  { value: "100%", label: "Organic sourcing" },
-  { value: "<45°C", label: "Low-temp dried" },
+  { value: "1", label: "Ingredient: spirulina" },
+  { value: "60/120", label: "Capsules a bottle" },
   { value: "0", label: "Synthetic fillers" },
   { value: "2", label: "A day, that's all" },
 ];

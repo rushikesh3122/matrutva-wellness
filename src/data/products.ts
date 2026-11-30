@@ -14,7 +14,7 @@ export const products: Product[] = [
     eyebrow: "Rise · Spirulina",
     headline: "Living blue-green. Nothing else.",
     shortDescription: "Pure spirulina in easy, everyday capsules.",
-    description: "Cold-compressed microalgae, pressed without heat so the phycocyanin stays alive.",
+    description: "Pure spirulina, the blue-green microalgae, in simple capsules you can take with water.",
     quantity: "60 / 120 capsules",
     // Price from the Figma design. Confirm before launch.
     price: 649,
@@ -30,8 +30,8 @@ export const products: Product[] = [
     featured: true,
     // Claims from the Figma design. Confirm each one is documented before launch.
     facts: [
-      { value: "100%", label: "Organic" },
-      { value: "60%", label: "Plant protein" },
+      { value: "1", label: "Ingredient" },
+      { value: "2", label: "Capsules a day" },
       { value: "0", label: "Fillers" },
     ],
     // From the printed label artwork. Check against the final pack.
