@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { Star } from "lucide-react";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import type { Review } from "@/lib/live-reviews";
@@ -10,8 +11,11 @@ export function ReviewsSection({ reviews, title = "In their words." }: { reviews
       <div className="container-luxe py-24 md:py-28">
         <SectionTitle id="reviews-title" eyebrow="From our customers" title={title} />
         <ul className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {reviews.slice(0, 6).map((r) => (
-            <li key={r.id} className="flex flex-col rounded-card border border-gold/20 bg-white p-7 shadow-soft">
+          {reviews.slice(0, 6).map((r, i) => (
+            <li
+              key={r.id}
+              style={{ "--reveal-delay": (i % 3) * 0.15 } as CSSProperties}
+              className="reveal flex flex-col rounded-card border border-gold/20 bg-white p-7 shadow-soft">
               {r.rating && (
                 <p className="flex gap-0.5 text-gold" role="img" aria-label={`Rated ${r.rating} out of 5`}>
                   {Array.from({ length: 5 }, (_, i) => (

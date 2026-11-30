@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { MobileShopBar } from "@/components/layout/MobileShopBar";
+import { ScrollDecor } from "@/components/layout/ScrollDecor";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CartProvider } from "@/context/CartContext";
 import { CartToast } from "@/components/cart/CartToast";
@@ -127,6 +128,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
               <MobileShopBar />
             </Suspense>
             <CartToast />
+            <ScrollDecor />
           </CartProvider>
         </SettingsProvider>
         <JsonLd data={organizationJsonLd(settings)} />
