@@ -156,17 +156,17 @@ export function ProductCard({
               className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-emerald px-5 text-sm font-medium text-ivory transition-colors hover:bg-teal-deep"
             />
           ) : (
-            <Button
-              variant={added ? "gold" : "primary"}
-              size="sm"
-              fullWidth
-              onClick={handleAdd}
-              disabled={!product.inStock}
-              leftIcon={added ? <Check /> : <ShoppingBag />}
-            >
-              {added ? "Added to cart" : "Add to cart"}
-              <span className="sr-only">: {product.name}</span>
-            </Button>
+          <Button
+            variant={added ? "gold" : "primary"}
+            size="sm"
+            fullWidth
+            onClick={handleAdd}
+            disabled={!product.inStock}
+            leftIcon={added ? <Check /> : <ShoppingBag />}
+          >
+            {added ? "Added to cart" : "Add to cart"}
+            <span className="sr-only">: {product.name}</span>
+          </Button>
           )}
           <Button href={href} variant="outline" size="sm" fullWidth>
             View product

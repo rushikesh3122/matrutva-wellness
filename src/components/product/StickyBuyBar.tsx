@@ -31,11 +31,7 @@ export function StickyBuyBar({ product }: { product: Product }) {
     mq.addEventListener("change", onMq);
     const target = document.getElementById("buy-box");
     if (!target) return () => mq.removeEventListener("change", onMq);
-    const io = new IntersectionObserver(([entry]) =>
-      setBuyBoxVisible(
-        entry.isIntersecting || entry.boundingClientRect.top > 0,
-      ),
-    );
+    const io = new IntersectionObserver(([entry]) => setBuyBoxVisible(entry.isIntersecting || entry.boundingClientRect.top > 0));
     io.observe(target);
     return () => {
       io.disconnect();
@@ -64,9 +60,7 @@ export function StickyBuyBar({ product }: { product: Product }) {
             className="hidden size-12 rounded-xl object-cover sm:block"
           />
           <div className="min-w-0 flex-1">
-            <p className="truncate font-display text-base leading-6 sm:text-lg text-emerald">
-              {product.name}
-            </p>
+            <p className="truncate font-display text-base leading-6 sm:text-lg text-emerald">{product.name}</p>
             <p className="truncate text-xs text-forest/70">
               {price ?? "Price coming soon"} · {product.quantity}
             </p>
@@ -78,10 +72,7 @@ export function StickyBuyBar({ product }: { product: Product }) {
           >
             <ShoppingBag className="size-5" strokeWidth={1.5} />
             {count > 0 && (
-              <span
-                aria-hidden
-                className="absolute -top-1 -right-1 grid size-5 place-items-center rounded-full bg-gold text-[0.65rem] font-medium text-emerald"
-              >
+              <span aria-hidden className="absolute -top-1 -right-1 grid size-5 place-items-center rounded-full bg-gold text-[0.65rem] font-medium text-emerald">
                 {count}
               </span>
             )}
@@ -95,28 +86,28 @@ export function StickyBuyBar({ product }: { product: Product }) {
               Notify me
             </NotifyMeLink>
           ) : (
-            <button
-              type="button"
-              disabled={!product.inStock}
-              onClick={() => {
-                if (addItem(product, 1) === 0) return;
-                setAdded(true);
-                window.clearTimeout(timer.current);
-                timer.current = window.setTimeout(() => setAdded(false), 1800);
-              }}
-              className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full bg-teal-deep px-5 text-sm font-medium text-ivory transition-colors hover:bg-emerald disabled:opacity-50 sm:px-7"
-            >
-              {added ? (
-                <>
-                  <Check className="size-4" aria-hidden /> Added
-                </>
-              ) : (
-                <>
-                  Add to cart
-                  {price && <span className="hidden sm:inline">· {price}</span>}
-                </>
-              )}
-            </button>
+          <button
+            type="button"
+            disabled={!product.inStock}
+            onClick={() => {
+              if (addItem(product, 1) === 0) return;
+              setAdded(true);
+              window.clearTimeout(timer.current);
+              timer.current = window.setTimeout(() => setAdded(false), 1800);
+            }}
+            className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full bg-teal-deep px-5 text-sm font-medium text-ivory transition-colors hover:bg-emerald disabled:opacity-50 sm:px-7"
+          >
+            {added ? (
+              <>
+                <Check className="size-4" aria-hidden /> Added
+              </>
+            ) : (
+              <>
+                Add to cart
+                {price && <span className="hidden sm:inline">· {price}</span>}
+              </>
+            )}
+          </button>
           )}
         </div>
       </div>

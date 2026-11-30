@@ -11,13 +11,7 @@ import { WaitlistForm } from "./WaitlistForm";
 export const useComingSoon = () => !useSettings().salesOpen;
 
 /** Shows its children only when the shop takes orders; otherwise the fallback. */
-export function WhenOpen({
-  children,
-  fallback = null,
-}: {
-  children: ReactNode;
-  fallback?: ReactNode;
-}) {
+export function WhenOpen({ children, fallback = null }: { children: ReactNode; fallback?: ReactNode }) {
   return useComingSoon() ? fallback : children;
 }
 
@@ -25,12 +19,7 @@ export function WhenOpen({
 export function ComingSoonBadge({ className }: { className?: string }) {
   if (!useComingSoon()) return null;
   return (
-    <span
-      className={cn(
-        "rounded-full bg-gold px-3 py-1 text-[0.625rem] font-semibold tracking-[0.15em] text-emerald uppercase",
-        className,
-      )}
-    >
+    <span className={cn("rounded-full bg-gold px-3 py-1 text-[0.625rem] font-semibold tracking-[0.15em] text-emerald uppercase", className)}>
       Coming soon
     </span>
   );
@@ -53,11 +42,7 @@ export function NotifyMeLink({
   const href = to ?? notifyHref(settings, productName);
   const external = href.startsWith("http");
   return (
-    <a
-      href={href}
-      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className={className}
-    >
+    <a href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className={className}>
       <Bell className="size-4 shrink-0" aria-hidden />
       {children ?? "Notify me at launch"}
       {productName && <span className="sr-only">: {productName}</span>}
@@ -70,12 +55,9 @@ export function LaunchingSoonNotice() {
   return (
     <div className="rounded-figure border border-gold/40 bg-white p-8 text-center">
       <p className="eyebrow text-teal-deep">Coming soon</p>
-      <h2 className="mt-3 font-display text-3xl text-emerald">
-        We&apos;re launching soon.
-      </h2>
+      <h2 className="mt-3 font-display text-3xl text-emerald">We&apos;re launching soon.</h2>
       <p className="mx-auto mt-3 max-w-md text-forest/75">
-        Orders aren&apos;t open yet. Leave your email or mobile number and
-        we&apos;ll tell you the moment they are.
+        Orders aren&apos;t open yet. Leave your email or mobile number and we&apos;ll tell you the moment they are.
       </p>
       <WaitlistForm className="mx-auto mt-6 max-w-lg text-left" />
       <NotifyMeLink className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-teal-deep underline-offset-4 hover:underline">
