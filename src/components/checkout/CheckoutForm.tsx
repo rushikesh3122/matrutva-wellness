@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight } from "lucide-react";
@@ -94,6 +94,8 @@ export function CheckoutForm() {
   const [terms, setTerms] = useState(false);
   const [errors, setErrors] = useState<Errors>({});
   const [submitting, setSubmitting] = useState(false);
+  // Bot trap: a hidden field people never see or fill. Bots that fill every field are ignored.
+  const trap = useRef<HTMLInputElement>(null);
   const [serverError, setServerError] = useState("");
 
   // Remember details on this device so a returning customer doesn't retype them.
@@ -129,6 +131,7 @@ export function CheckoutForm() {
 
   async function onSubmit(ev: FormEvent) {
     ev.preventDefault();
+    if (trap.current?.value) return;
     const found = validate(d, terms);
     setErrors(found);
     const first = Object.keys(found)[0];
@@ -174,6 +177,12 @@ export function CheckoutForm() {
 
   return (
     <form noValidate onSubmit={onSubmit} className="mt-12 grid items-start gap-8 lg:grid-cols-[1fr_24rem] lg:gap-10">
+      <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
+        <label>
+          Leave this empty
+          <input ref={trap} type="text" name="mw_confirm_field" tabIndex={-1} autoComplete="off" defaultValue="" />
+        </label>
+      </div>
       <div className="rounded-figure border border-forest/10 bg-white p-6 sm:p-8">
         <h2 className="font-display text-2xl text-emerald">Contact &amp; delivery</h2>
         <div className="mt-6 grid gap-5 sm:grid-cols-2">

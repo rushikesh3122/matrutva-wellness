@@ -31,6 +31,8 @@ export type StoreSettings = {
   damageReportHours: number;
   returnDays: number;
   refundDays: number;
+  /** Quality page documents (public links to uploaded files). Empty = "Coming soon". */
+  docs: { labReport: string; licences: string; specification: string };
 };
 
 export const defaultSettings: StoreSettings = {
@@ -53,6 +55,7 @@ export const defaultSettings: StoreSettings = {
   damageReportHours: 48,
   returnDays: 7,
   refundDays: 7,
+  docs: { labReport: "", licences: "", specification: "" },
 };
 
 /** Database row → settings, falling back to the defaults for anything missing. */
@@ -80,8 +83,15 @@ export function settingsFromRow(row: Record<string, unknown> | null | undefined)
     damageReportHours: num("damage_report_hours") ?? defaultSettings.damageReportHours,
     returnDays: num("return_days") ?? defaultSettings.returnDays,
     refundDays: num("refund_days") ?? defaultSettings.refundDays,
+    docs: {
+      labReport: httpsOnly(str("doc_lab_report", "")),
+      licences: httpsOnly(str("doc_licences", "")),
+      specification: httpsOnly(str("doc_specification", "")),
+    },
   };
 }
+
+const httpsOnly = (u: string) => (u.startsWith("https://") ? u : "");
 
 /** WhatsApp chat link with a prefilled message, or null when no number is set. */
 export function whatsappHref(s: StoreSettings, message = "Hi Matrutva Wellness, I'd like to place an order."): string | null {

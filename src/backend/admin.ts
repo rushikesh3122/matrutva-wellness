@@ -103,6 +103,18 @@ export async function uploadProductPhoto(slug: string, file: File): Promise<{ ur
   return { url: sb.storage.from(PHOTO_BUCKET).getPublicUrl(path).data.publicUrl };
 }
 
+const DOC_BUCKET = "documents";
+
+/** Uploads a Quality page document (PDF or image) and returns its public link. */
+export async function uploadDocument(kind: string, file: File): Promise<{ url: string } | { error: string }> {
+  const ext = file.name.split(".").pop()?.toLowerCase() || "pdf";
+  const path = `${kind}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+  const sb = getSupabase();
+  const { error } = await sb.storage.from(DOC_BUCKET).upload(path, file, { cacheControl: "3600", contentType: file.type });
+  if (error) return { error: error.message };
+  return { url: sb.storage.from(DOC_BUCKET).getPublicUrl(path).data.publicUrl };
+}
+
 // ---------- Store settings ----------
 export async function getSettingsRow(): Promise<Result<Record<string, unknown> | null>> {
   const { data, error } = await getSupabase().from("settings").select("*").eq("id", 1).maybeSingle();

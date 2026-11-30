@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageIntro } from "@/components/ui/PageIntro";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import { OrderCta } from "@/components/home";
+import { getSettings } from "@/lib/live-settings";
 
 export const metadata: Metadata = {
   title: "Quality & Transparency",
@@ -18,14 +19,14 @@ const pillars = [
 
 const journey = ["Sourcing", "Cultivation", "Harvesting", "Gentle drying", "Quality checks", "Packing"];
 
-/** Replace with real certificates and lab reports. Leave `href` empty until a document exists. */
-const documents = [
-  { title: "Batch lab report", status: "Coming soon", href: "" },
-  { title: "Licences & registrations", status: "Coming soon", href: "" },
-  { title: "Ingredient specification", status: "Coming soon", href: "" },
-];
-
-export default function QualityPage() {
+export default async function QualityPage() {
+  // Uploaded in /admin → Settings → Documents. Until a file is uploaded, it shows "Coming soon".
+  const { docs } = await getSettings();
+  const documents = [
+    { title: "Batch lab report", status: "Coming soon", href: docs.labReport },
+    { title: "Licences & registrations", status: "Coming soon", href: docs.licences },
+    { title: "Ingredient specification", status: "Coming soon", href: docs.specification },
+  ];
   return (
     <>
       <PageIntro
@@ -77,8 +78,8 @@ export default function QualityPage() {
               <li key={d.title} className="flex items-center justify-between gap-6 py-6">
                 <span className="font-display text-xl text-emerald">{d.title}</span>
                 {d.href ? (
-                  <a href={d.href} className="eyebrow text-teal-deep underline underline-offset-4">
-                    View
+                  <a href={d.href} target="_blank" rel="noopener noreferrer" className="eyebrow text-teal-deep underline underline-offset-4">
+                    View<span className="sr-only"> {d.title} (opens in a new tab)</span>
                   </a>
                 ) : (
                   <span className="eyebrow text-[0.62rem] text-forest/65">{d.status}</span>
